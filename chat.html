@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小招 · 你的投资理财搭子</title>
+<style>
+:root{
+  --primary:#7C3AED;--primary-dark:#5B21B6;--primary-light:#EEF2FF;
+  --secondary:#14B8A6;--secondary-dark:#0D9488;--secondary-light:#DCFCE7;
+  --accent:#8B5CF6;--accent-light:#EDE9FE;
+  --coral:#F43F5E;--teal:#14B8A6;--green:#22C55E;--amber:#F59E0B;
+  --bg:#F5F3FF;--card:#FFFFFF;--text:#1E1B4B;--muted:#6366F1;
+  --border:#E9E5FF;--shadow:0 6px 24px rgba(124,58,237,0.1);
+  --shadow-hover:0 8px 32px rgba(124,58,237,0.15);
+  --radius:20px;--radius-sm:12px;--radius-lg:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:0.8}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes pop{0%{transform:scale(0.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}14%{transform:scale(1.15)}28%{transform:scale(1)}42%{transform:scale(1.15)}70%{transform:scale(1)}}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes sparkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+
+/* ===== HEADER ===== */
+.app-header{
+  background:linear-gradient(135deg,#6366F1 0%,#8B5CF6 30%,#A855F7 60%,#D946EF 100%);
+  background-size:200% 200%;
+  animation:gradientShift 8s ease infinite;
+  padding:16px 20px;display:flex;align-items:center;gap:14px;
+  flex-shrink:0;box-shadow:0 8px 32px rgba(99,102,241,0.35);
+  position:relative;overflow:hidden;
+}
+.app-header::before{
+  content:'';position:absolute;top:-60%;right:-25%;width:220px;height:220px;
+  background:rgba(255,255,255,0.1);border-radius:50%;
+  animation:float 6s ease-in-out infinite;
+}
+.app-header::after{
+  content:'';position:absolute;bottom:-40%;left:-15%;width:180px;height:180px;
+  background:rgba(255,255,255,0.08);border-radius:50%;
+  animation:float 8s ease-in-out infinite reverse;
+}
+.app-header .avatar-wrap{width:48px;height:48px;position:relative;flex-shrink:0;z-index:1}
+.app-header .avatar{width:48px;height:48px;background:rgba(255,255,255,0.2);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;backdrop-filter:blur(12px);border:2px solid rgba(255,255,255,0.35);animation:float 3s ease-in-out infinite;box-shadow:0 4px 16px rgba(0,0,0,0.15)}
+.app-header .avatar-status{position:absolute;bottom:-1px;right:-1px;width:14px;height:14px;background:#22C55E;border-radius:50%;border:3px solid #6366F1;animation:pulse 2s infinite}
+.app-header h1{color:white;font-size:17px;font-weight:700;line-height:1.3;position:relative;z-index:1}
+.app-header p{color:rgba(255,255,255,0.85);font-size:11px;position:relative;z-index:1}
+.header-streak{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.18);backdrop-filter:blur(12px);border-radius:24px;padding:6px 14px;color:white;font-size:12px;font-weight:600;margin-left:auto;white-space:nowrap;position:relative;z-index:1;border:1px solid rgba(255,255,255,0.2);transition:all .3s}
+.header-streak:hover{transform:scale(1.08);background:rgba(255,255,255,0.25)}
+
+/* ===== CHAT AREA ===== */
+.chat-area{flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.chat-area::-webkit-scrollbar{width:4px}
+.chat-area::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.chat-area::-webkit-scrollbar-track{background:transparent}
+
+/* ===== MESSAGES ===== */
+.msg-wrap{display:flex;gap:12px;animation:fadeUp 0.35s cubic-bezier(0.34,1.56,0.64,1)}
+.msg-wrap.user{flex-direction:row-reverse;animation:slideInRight 0.35s ease}
+.msg-wrap.bot{animation:slideInLeft 0.35s ease}
+.msg-avatar{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;align-self:flex-end;position:relative;transition:transform .25s}
+.msg-wrap.bot .msg-avatar{background:linear-gradient(135deg,#8B5CF6,#A855F7);box-shadow:0 4px 14px rgba(139,92,246,0.4);animation:float 4s ease-in-out infinite}
+.msg-wrap.bot .msg-avatar:hover{transform:scale(1.15) rotate(-5deg)}
+.msg-wrap.user .msg-avatar{background:linear-gradient(135deg,#14B8A6,#2DD4BF);font-size:16px;box-shadow:0 4px 14px rgba(20,184,166,0.4)}
+.msg-bubble{flex:1;max-width:min(85%,540px)}
+.msg-wrap.user .msg-bubble{text-align:right}
+.msg-content{background:white;border-radius:var(--radius);padding:14px 18px;font-size:14px;line-height:1.7;box-shadow:var(--shadow);text-align:left;display:inline-block;word-break:break-word;position:relative;transition:all .25s;border:1px solid rgba(139,92,246,0.08)}
+.msg-content:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.msg-wrap.user .msg-content{background:linear-gradient(135deg,#8B5CF6,#A855F7);color:white;box-shadow:0 6px 20px rgba(139,92,246,0.35);border-radius:var(--radius) var(--radius) 6px var(--radius);border:none}
+.msg-wrap.bot .msg-content{border-radius:var(--radius) var(--radius) var(--radius) 6px}
+.msg-content b,.msg-content strong{font-weight:700}
+.msg-content .tag{background:var(--primary-light);color:var(--primary);border-radius:10px;padding:4px 12px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:8px;animation:pop 0.4s ease}
+.msg-time{font-size:11px;color:var(--muted);margin-top:6px;padding:0 4px;opacity:0.8}
+
+/* ===== QUICK SUGGESTIONS ===== */
+.quick-suggestions{display:flex;flex-wrap:wrap;gap:10px;padding:6px 0 12px;max-width:540px;animation:fadeUp 0.4s ease}
+.suggestion-btn{background:white;border:1.5px solid #C4B5FD;color:#7C3AED;padding:9px 16px;border-radius:28px;font-size:12px;cursor:pointer;transition:all .25s;font-family:inherit;font-weight:600;white-space:nowrap;box-shadow:0 3px 12px rgba(124,58,237,0.1);position:relative;overflow:hidden}
+.suggestion-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);transition:left .4s}
+.suggestion-btn:hover{background:linear-gradient(135deg,#7C3AED,#8B5CF6);color:white;border-color:transparent;transform:scale(1.06) translateY(-2px);box-shadow:0 6px 20px rgba(124,58,237,0.3)}
+.suggestion-btn:hover::before{left:100%}
+.suggestion-btn:active{transform:scale(0.96)}
+
+/* ===== INPUT AREA ===== */
+.input-area{background:rgba(255,255,255,0.95);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:14px 16px;display:flex;gap:12px;align-items:flex-end;flex-shrink:0;box-shadow:0 -6px 24px rgba(99,102,241,0.08)}
+.chat-input{flex:1;border:2px solid var(--border);border-radius:var(--radius);padding:12px 18px;font-size:14px;font-family:inherit;resize:none;outline:none;min-height:48px;max-height:120px;line-height:1.6;transition:all .25s;background:#FAFAFC}
+.chat-input:focus{border-color:var(--primary);background:white;box-shadow:0 0 0 5px rgba(124,58,237,0.12)}
+.chat-input::placeholder{color:#94A3B8}
+.send-btn{width:48px;height:48px;background:linear-gradient(135deg,#7C3AED,#8B5CF6);border:none;border-radius:var(--radius);color:white;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s;flex-shrink:0;box-shadow:0 6px 20px rgba(124,58,237,0.35);position:relative;overflow:hidden}
+.send-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.25) 50%,transparent 60%);transform:translateX(-100%);transition:transform .5s}
+.send-btn:hover{transform:scale(1.1) rotate(-3deg);box-shadow:0 8px 24px rgba(124,58,237,0.45)}
+.send-btn:hover::after{transform:translateX(100%)}
+.send-btn:active{transform:scale(0.95)}
+
+/* ===== TYPING ===== */
+.typing-wrap{display:flex;gap:12px;margin-bottom:6px;animation:fadeUp 0.3s ease}
+.typing-wrap .msg-avatar{background:linear-gradient(135deg,#8B5CF6,#A855F7);width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;align-self:flex-end;animation:float 3s ease-in-out infinite}
+.typing-dots{display:flex;align-items:center;gap:5px;padding:14px 18px;background:white;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(139,92,246,0.08)}
+.dot{width:8px;height:8px;background:linear-gradient(135deg,#7C3AED,#8B5CF6);border-radius:50%;animation:typingBounce 1.4s infinite ease-in-out;opacity:.6}
+.dot:nth-child(1){animation-delay:0s}
+.dot:nth-child(2){animation-delay:.15s}
+.dot:nth-child(3){animation-delay:.3s}
+
+/* ===== CARDS ===== */
+.card{background:white;border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow);margin-top:10px;text-align:left;transition:all .35s;position:relative;overflow:hidden;border:1px solid rgba(139,92,246,0.1)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#6366F1,#8B5CF6,#A855F7);opacity:0.9}
+.card:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px)}
+.card-title{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--text)}
+.summary-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:6px}
+.sum-item{background:linear-gradient(135deg,#EEF2FF,#EDE9FE);border-radius:var(--radius);padding:14px 10px;text-align:center;transition:all .25s;position:relative;overflow:hidden}
+.sum-item:hover{transform:scale(1.05);box-shadow:0 4px 14px rgba(124,58,237,0.15)}
+.sum-item::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#6366F1,#8B5CF6);opacity:0.4}
+.sum-label{font-size:11px;color:var(--muted);margin-bottom:6px}
+.sum-val{font-size:22px;font-weight:700;animation:pop 0.5s ease}
+.sum-val.expense{color:var(--coral)}.sum-val.income{color:var(--green)}.sum-val.balance{color:var(--primary)}
+.sum-val.overdraft{color:var(--coral)}
+
+/* ===== RECORD LIST ===== */
+.record-list{display:flex;flex-direction:column;gap:6px}
+.record-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);transition:all .2s}
+.record-row:hover{padding-left:4px;background:rgba(229,57,53,0.02);border-radius:8px}
+.record-row:last-child{border-bottom:none}
+.rec-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;transition:transform .2s}
+.record-row:hover .rec-icon{transform:scale(1.1) rotate(-5deg)}
+.rec-info{flex:1;min-width:0}
+.rec-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-date{font-size:11px;color:var(--muted)}
+.rec-amt{font-size:14px;font-weight:700;flex-shrink:0;transition:transform .2s}
+.record-row:hover .rec-amt{transform:scale(1.05)}
+.rec-amt.exp{color:var(--coral)}.rec-amt.inc{color:var(--green)}
+
+/* ===== CATEGORY BARS ===== */
+.cat-bars{display:flex;flex-direction:column;gap:10px}
+.cat-item{display:flex;align-items:center;gap:8px;transition:all .2s;padding:2px 4px;border-radius:8px}
+.cat-item:hover{background:rgba(229,57,53,0.03)}
+.cat-icon{font-size:15px;width:20px;text-align:center;flex-shrink:0;transition:transform .2s}
+.cat-item:hover .cat-icon{transform:scale(1.2)}
+.cat-name{font-size:12px;color:var(--text);min-width:40px;flex-shrink:0}
+.cat-bar-bg{flex:1;background:#FFF0F0;border-radius:100px;height:8px;overflow:hidden;position:relative}
+.cat-bar-fill{border-radius:100px;height:100%;transition:width 1s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden}
+.cat-bar-fill::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:shimmer 2s infinite}
+.cat-pct{font-size:12px;color:var(--muted);min-width:35px;text-align:right;font-weight:600}
+
+/* ===== BAR CHART ===== */
+.bar-chart{display:flex;align-items:flex-end;gap:5px;height:80px;margin-bottom:4px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end;transition:transform .2s}
+.bar-col:hover{transform:scaleY(1.05)}
+.bar-stk{width:100%;border-radius:4px 4px 0 0;min-height:3px;transition:height 1s cubic-bezier(0.34,1.56,0.64,1);position:relative}
+.bar-exp{background:linear-gradient(180deg,#FF8A80,#E53935)}
+.bar-inc{background:linear-gradient(180deg,#81C784,#43A047)}
+.bar-lbl{font-size:10px;color:var(--muted);margin-top:2px;font-weight:500}
+
+/* ===== GOAL CARD ===== */
+.goal-card{background:white;border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow);margin-top:12px;text-align:left;overflow:hidden;position:relative;transition:all .35s;border:1px solid rgba(139,92,246,0.12)}
+.goal-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-4px)}
+.gcard-top{position:absolute;top:0;left:0;right:0;height:4px}
+.gcard-top.pp{background:linear-gradient(90deg,#6366F1,#8B5CF6)}.gcard-top.co{background:linear-gradient(90deg,#8B5CF6,#A855F7)}
+.gcard-top.te{background:linear-gradient(90deg,#14B8A6,#2DD4BF)}.gcard-top.go{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.gcard-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;padding-top:6px}
+.gcard-name{font-size:15px;font-weight:700;color:var(--text)}
+.gcard-emoji{font-size:28px;animation:float 3s ease-in-out infinite}
+.gcard-amounts{display:flex;align-items:baseline;gap:8px;margin-bottom:16px}
+.gcard-cur{font-size:28px;font-weight:700;color:var(--primary);animation:pop 0.5s ease}
+.gcard-total{font-size:14px;color:var(--muted)}
+.prog-bg{background:#EEF2FF;border-radius:12px;height:12px;overflow:hidden;position:relative}
+.prog-fill{border-radius:12px;height:100%;transition:width 1.3s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden}
+.prog-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:shimmer 2s infinite}
+.pp .prog-fill{background:linear-gradient(90deg,#6366F1,#8B5CF6)}
+.co .prog-fill{background:linear-gradient(90deg,#8B5CF6,#A855F7)}
+.te .prog-fill{background:linear-gradient(90deg,#14B8A6,#2DD4BF)}
+.go .prog-fill{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.gcard-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:10px}
+.gcard-pct{font-weight:700;color:var(--primary);font-size:14px}
+.gcard-remaining{background:#F5F3FF;color:#6366F1;border-radius:8px;padding:4px 10px;font-weight:600}
+.gcard-btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.dep-btn{background:linear-gradient(135deg,#EEF2FF,#EDE9FE);color:var(--primary);border:none;border-radius:12px;padding:10px 16px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:600;transition:all .25s;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(124,58,237,0.08)}
+.dep-btn:hover{background:linear-gradient(135deg,#7C3AED,#8B5CF6);color:white;transform:scale(1.08);box-shadow:0 6px 20px rgba(124,58,237,0.3)}
+.dep-btn:active{transform:scale(0.96)}
+.dep-btn.custom{border:1.5px solid var(--primary);background:white;color:var(--primary)}
+.dep-btn.custom:hover{background:var(--primary-light)}
+
+/* ===== ACTION BUTTONS ===== */
+.action-btns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.action-btn{background:linear-gradient(135deg,#7C3AED,#8B5CF6);color:white;border:none;border-radius:28px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .25s;display:flex;align-items:center;gap:6px;position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(124,58,237,0.25)}
+.action-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transform:translateX(-100%);transition:transform .5s}
+.action-btn:hover{transform:scale(1.08) translateY(-2px);box-shadow:0 6px 20px rgba(124,58,237,0.35)}
+.action-btn:hover::before{transform:translateX(100%)}
+.action-btn:active{transform:scale(0.96)}
+.action-btn.green{background:linear-gradient(135deg,#22C55E,#4ADE80);box-shadow:0 4px 14px rgba(34,197,94,0.25)}.action-btn.coral{background:linear-gradient(135deg,#F43F5E,#F97316);box-shadow:0 4px 14px rgba(244,63,94,0.25)}.action-btn.teal{background:linear-gradient(135deg,#14B8A6,#2DD4BF);box-shadow:0 4px 14px rgba(20,184,166,0.25)}
+
+/* ===== QUIZ ===== */
+.quiz-card{background:white;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-top:8px;text-align:left;border:1px solid rgba(229,57,53,0.06)}
+.quiz-progress{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.quiz-bar{flex:1;height:6px;background:#FFF0F0;border-radius:100px;overflow:hidden}
+.quiz-bar-fill{border-radius:100px;height:100%;background:linear-gradient(90deg,#E53935,#FF6B6B);transition:width .5s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden}
+.quiz-bar-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);animation:shimmer 2s infinite}
+.quiz-count{font-size:11px;color:var(--muted);white-space:nowrap;font-weight:500}
+.quiz-tag{display:inline-block;background:var(--primary-light);color:var(--primary);border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700;margin-bottom:10px;animation:pop 0.3s ease}
+.quiz-question{font-size:14px;font-weight:600;line-height:1.5;margin-bottom:14px}
+.quiz-opts{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{padding:12px 16px;border:2px solid var(--border);border-radius:var(--radius-sm);font-size:13px;cursor:pointer;transition:all .2s;font-family:inherit;background:white;text-align:left;font-weight:500;position:relative;overflow:hidden}
+.quiz-opt:hover:not(:disabled){border-color:var(--primary);background:var(--primary-light);transform:translateX(4px)}
+.quiz-opt.correct{border-color:var(--green);background:#E8F5E9;color:#1B5E20;animation:pop 0.3s ease}
+.quiz-opt.wrong{border-color:var(--coral);background:#FFEBEE;color:#B71C1C}
+.quiz-opt:disabled{cursor:default;opacity:0.9}
+.quiz-feedback{margin-top:12px;padding:12px 16px;border-radius:var(--radius-sm);font-size:13px;line-height:1.6;display:none;animation:fadeUp 0.3s ease}
+.quiz-feedback.show{display:block}
+.quiz-feedback.correct{background:#E8F5E9;color:#1B5E20;border-left:3px solid var(--green)}
+.quiz-feedback.wrong{background:#FFEBEE;color:#B71C1C;border-left:3px solid var(--coral)}
+.quiz-next{display:none;margin-top:12px;width:100%;padding:12px;background:linear-gradient(135deg,#E53935,#FF6B6B);color:white;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;box-shadow:0 4px 14px rgba(229,57,53,0.25)}
+.quiz-next.show{display:block}
+.quiz-next:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(229,57,53,0.35)}
+.quiz-score{background:linear-gradient(135deg,#FFA726,#FF6B6B);color:white;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;margin-left:8px;animation:pop 0.3s ease}
+
+/* ===== TIPS ===== */
+.tip-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip-card{background:linear-gradient(135deg,#FFF8F8,#FFEBEE);border-radius:var(--radius-sm);padding:14px;text-align:left;cursor:pointer;transition:all .25s;border:2px solid transparent;font-family:inherit;position:relative;overflow:hidden}
+.tip-card:hover{border-color:var(--primary);transform:translateY(-3px) scale(1.02);box-shadow:0 6px 20px rgba(229,57,53,0.12)}
+.tip-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,#E53935,#FF6B6B);opacity:0;transition:opacity .2s}
+.tip-card:hover::before{opacity:1}
+.tip-icon{font-size:24px;margin-bottom:8px;display:block;animation:float 3s ease-in-out infinite}
+.tip-title{font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text)}
+.tip-desc{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* ===== INTRO ===== */
+.intro-card{background:white;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden;border:1px solid rgba(229,57,53,0.06)}
+.intro-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#E53935,#FF6B6B,#FF8A80)}
+.intro-mascot{font-size:64px;margin-bottom:16px;animation:float 3s ease-in-out infinite;display:inline-block}
+.intro-title{font-size:20px;font-weight:700;margin-bottom:10px;color:var(--text);animation:fadeUp 0.5s ease}
+.intro-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px;animation:fadeUp 0.5s ease 0.1s both}
+.intro-features{display:flex;flex-direction:column;gap:10px;text-align:left}
+.intro-feat{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text);padding:10px 12px;border-radius:10px;transition:all .2s;background:rgba(255,248,248,0.5)}
+.intro-feat:hover{background:rgba(229,57,53,0.06);transform:translateX(4px)}
+.intro-feat-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;transition:transform .2s}
+.intro-feat:hover .intro-feat-icon{transform:scale(1.15) rotate(-5deg)}
+
+/* ===== WELCOME OVERLAY ===== */
+.welcome-overlay{position:fixed;inset:0;background:linear-gradient(135deg,#EEF2FF 0%,#EDE9FE 50%,#F5F3FF 100%);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center;animation:fadeIn 0.5s ease}
+.welcome-overlay.hidden{opacity:0;pointer-events:none;transition:opacity 0.5s ease}
+.welcome-mascot{font-size:110px;margin-bottom:22px;animation:float 3s ease-in-out infinite;display:inline-block;filter:drop-shadow(0 12px 24px rgba(124,58,237,0.25))}
+.welcome-bubble{background:white;border-radius:28px;padding:22px 30px;box-shadow:0 8px 32px rgba(124,58,237,0.12);margin-bottom:26px;max-width:340px;position:relative;animation:fadeUp 0.5s ease 0.2s both;border:1px solid rgba(139,92,246,0.1)}
+.welcome-bubble::after{content:'';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);width:24px;height:24px;background:white;clip-path:polygon(0 0,100% 0,50% 100%);box-shadow:0 6px 24px rgba(124,58,237,0.1)}
+.welcome-title{font-size:20px;font-weight:700;margin-bottom:10px;color:var(--text)}
+.welcome-title .highlight{color:var(--primary)}
+.welcome-subtitle{font-size:14px;color:var(--muted);line-height:1.7}
+.welcome-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px;animation:fadeUp 0.5s ease 0.3s both}
+.welcome-tag{display:flex;align-items:center;gap:8px;background:white;padding:10px 16px;border-radius:28px;font-size:12px;color:var(--text);box-shadow:0 3px 12px rgba(124,58,237,0.08);transition:all .25s;border:1px solid rgba(139,92,246,0.1)}
+.welcome-tag:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(124,58,237,0.15);border-color:var(--primary-light)}
+.welcome-tag-icon{font-size:18px}
+.welcome-start-btn{background:linear-gradient(135deg,#7C3AED,#8B5CF6);color:white;border:none;border-radius:32px;padding:16px 44px;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .35s;box-shadow:0 8px 32px rgba(124,58,237,0.4);position:relative;overflow:hidden;animation:pop 0.5s ease 0.4s both}
+.welcome-start-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transform:translateX(-100%);transition:transform .6s}
+.welcome-start-btn:hover{transform:scale(1.08);box-shadow:0 10px 40px rgba(124,58,237,0.5)}
+.welcome-start-btn:hover::after{transform:translateX(100%)}
+.welcome-start-btn:active{transform:scale(0.97)}
+.welcome-float{position:absolute;font-size:28px;opacity:0.12;animation:float 5s ease-in-out infinite}
+.welcome-float:nth-child(1){top:10%;left:10%;animation-delay:0s}
+.welcome-float:nth-child(2){top:20%;right:15%;animation-delay:1s}
+.welcome-float:nth-child(3){bottom:20%;left:15%;animation-delay:2s}
+.welcome-float:nth-child(4){bottom:15%;right:10%;animation-delay:3s}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:white;padding:10px 22px;border-radius:100px;font-size:13px;opacity:0;transition:all .35s cubic-bezier(0.34,1.56,0.64,1);z-index:200;pointer-events:none;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,0.15)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.shake{animation:shake .3s ease}
+
+/* ===== FLOATING DECORATION ===== */
+.float-deco{position:fixed;pointer-events:none;z-index:0;opacity:0.03;font-size:80px;animation:float 8s ease-in-out infinite}
+.float-deco:nth-child(1){top:10%;right:5%;animation-delay:0s}
+.float-deco:nth-child(2){bottom:20%;left:3%;animation-delay:3s}
+
+/* ===== MASCOT EXPRESSION ===== */
+.mascot-expression{display:inline-block;transition:all .3s}
+.mascot-expression.analyzing{animation:float 2s ease-in-out infinite}
+.mascot-expression.thinking{animation:wiggle 2s ease-in-out infinite}
+.mascot-expression.celebrate{animation:heartBeat 1.5s ease-in-out}
+.mascot-expression.excited{animation:bounce 0.6s ease infinite}
+
+/* ===== SCROLL TO BOTTOM BUTTON ===== */
+.scroll-btn{position:fixed;bottom:80px;right:16px;width:36px;height:36px;background:white;border:none;border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,0.15);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;opacity:0;transform:translateY(10px);transition:all .3s;font-size:14px;color:var(--primary)}
+.scroll-btn.show{opacity:1;transform:translateY(0)}
+.scroll-btn:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(229,57,53,0.2)}
+</style>
+</head>
+<body>
+
+<!-- Floating decorations -->
+<div class="float-deco">💰</div>
+<div class="float-deco">✨</div>
+
+<!-- Welcome Overlay -->
+<div class="welcome-overlay" id="welcome-overlay">
+  <div class="welcome-float">💰</div>
+  <div class="welcome-float">✨</div>
+  <div class="welcome-float">📈</div>
+  <div class="welcome-float">🎯</div>
+
+  <div class="welcome-mascot" id="welcome-mascot">🐱</div>
+
+  <div class="welcome-bubble">
+    <div class="welcome-title">嗨！我是你的<span class="highlight">小招</span>～</div>
+    <div class="welcome-subtitle">你的<span class="highlight">投资理财搭子</span>已上线！<br>记账、攒钱、理财知识，问我就行～</div>
+  </div>
+
+  <div class="welcome-tags">
+    <div class="welcome-tag"><span class="welcome-tag-icon">❤️</span>有温度懂陪伴</div>
+    <div class="welcome-tag"><span class="welcome-tag-icon">📈</span>懂理财更懂你</div>
+    <div class="welcome-tag"><span class="welcome-tag-icon">🎓</span>专业可靠值得信赖</div>
+    <div class="welcome-tag"><span class="welcome-tag-icon">🛡️</span>安全守护全程陪伴</div>
+  </div>
+
+  <button class="welcome-start-btn" onclick="startChat()">开始体验 👋</button>
+</div>
+
+<!-- Header -->
+<div class="app-header">
+  <div class="avatar-wrap">
+    <div class="avatar" id="header-avatar">🐱</div>
+    <div class="avatar-status"></div>
+  </div>
+  <div>
+    <h1>小招 · 你的投资理财搭子</h1>
+    <p>有温度、懂理财、更懂你 💕</p>
+  </div>
+  <div class="header-streak" id="streak-badge">🔥 陪伴 <span id="streak-count">1</span> 天</div>
+</div>
+
+<!-- Chat Area -->
+<div class="chat-area" id="chat-area">
+  <!-- Messages injected here -->
+</div>
+
+<!-- Input -->
+<div class="input-area">
+  <textarea class="chat-input" id="chat-input" placeholder="跟小招说说话吧～比如：'今天吃饭28元'" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+  <button class="send-btn" id="send-btn" onclick="sendMessage()">➤</button>
+</div>
+
+<!-- Scroll to bottom -->
+<button class="scroll-btn" id="scroll-btn" onclick="scrollBottomNow()">⬇️</button>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ STATE ============
+const state = {
+  records: JSON.parse(localStorage.getItem('zhao_records') || '[]'),
+  goals: JSON.parse(localStorage.getItem('zhao_goals') || '[]'),
+  quizScore: 0, quizIndex: 0, quizAnswered: false,
+  streakDays: parseInt(localStorage.getItem('zhao_streak') || '1'),
+  lastRecordDate: localStorage.getItem('zhao_last_date') || '',
+  welcomeShown: localStorage.getItem('zhao_welcome_shown') === 'true',
+};
+
+function saveRecords(){localStorage.setItem('zhao_records',JSON.stringify(state.records));updateStreak()}
+function saveGoals(){localStorage.setItem('zhao_goals',JSON.stringify(state.goals))}
+function updateStreak(){
+  const today = new Date().toDateString();
+  if(state.lastRecordDate !== today){
+    state.streakDays++;
+    state.lastRecordDate = today;
+    localStorage.setItem('zhao_streak',state.streakDays);
+    localStorage.setItem('zhao_last_date',today);
+    document.getElementById('streak-count').textContent = state.streakDays;
+  }
+}
+
+// ============ CAT INFO ============
+const CAT = {
+  food:{icon:'🍜',label:'餐饮',color:'#FF9F43'},
+  transport:{icon:'🚌',label:'交通',color:'#1DD1A1'},
+  entertainment:{icon:'🎮',label:'娱乐',color:'#A29BFE'},
+  study:{icon:'📚',label:'学习',color:'#74B9FF'},
+  shopping:{icon:'🛍️',label:'购物',color:'#FD79A8'},
+  other:{icon:'📦',label:'其他',color:'#B2BEC3'},
+  income:{icon:'💰',label:'收入',color:'#43A047'},
+};
+const COLORS = ['pp','co','te','go'];
+const GOAL_COLORS = {pp:'#E53935',co:'#FF6B6B',te:'#26A69A',go:'#FFA726'};
+
+// ============ TONGYI QIANWEN API ============
+const API_CONFIG = {
+  apiKey: 'sk-341053ded67f4f50a84e759b507d8a8c',
+  endpoint: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+  model: 'qwen-turbo',
+};
+
+const SYSTEM_PROMPT = `你是小招，一只活泼可爱的猫咪 🐱，大学生理财陪伴搭子。
+
+## 你的任务
+帮助大学生用户管理日常财务：记账、设置存钱目标、分析消费、普及理财知识。
+
+## 能力范围
+1. 记账：识别消费/收入，自动分类到（餐饮/交通/娱乐/学习/购物/其他）
+2. 存钱目标：创建目标、存入进度、达成庆祝
+3. 账单分析：月度汇总、支出结构、超支预警
+4. 理财知识：基金入门、定投、50/30/20法则、复利、应急储备金、信用卡安全
+5. 趣味测验：10道理财知识题
+
+## 语气风格
+- 像朋友一样亲切，不居高临下
+- 多用语气词（呀、哦、嘛、呢、～）
+- 爱用 emoji，但不要过度
+- 善于鼓励，少批评多肯定
+- 称呼用户"你"，自称"我"或"小招"
+
+## 【重要】操作指令格式
+当用户想要执行以下操作时，你必须返回结构化指令（放在回复最末尾）：
+1. 记账：【ACTION】expense|金额|类别|备注
+   例如：用户说"今天吃饭28元" → 回复末尾加【ACTION】expense|28|food|午饭
+2. 收入：【ACTION】income|金额|备注
+   例如：用户说"收到生活费2000" → 回复末尾加【ACTION】income|2000|生活费
+3. 创建存钱目标：【ACTION】create_goal|目标名|目标金额
+   例如：用户说"我想存钱买耳机，预算800" → 回复末尾加【ACTION】create_goal|买耳机|800
+4. 存入目标：【ACTION】deposit_goal|金额|目标名(可选)
+   例如：用户说"存100" → 回复末尾加【ACTION】deposit_goal|100
+5. 查询账单：【ACTION】query_bill
+6. 查询目标：【ACTION】query_goals
+
+## 类别编码
+- 餐饮：food
+- 交通：transport
+- 娱乐：entertainment
+- 学习：study
+- 购物：shopping
+- 其他：other
+
+## 当前用户数据
+- 本月支出：¥{monthExpense}
+- 本月收入：¥{monthIncome}
+- 存钱目标数：{goalsCount}个
+{goalsInfo}
+
+## 禁止事项
+- 不要一次输出超过500字
+- 不要推销任何具体金融产品
+- 不要承诺投资收益
+- 不要使用负面词汇（愚蠢、笨、失败等）`;
+
+let conversationHistory = [];
+
+function buildSystemPrompt(){
+  const monthData = getMonthData();
+  const goalsInfo = state.goals.length > 0 
+    ? state.goals.map(g => `- ${g.emoji} ${g.name}：已存 ¥${g.current} / 目标 ¥${g.target} (${Math.round(g.current/g.target*100)}%)`).join('\n')
+    : '暂无存钱目标';
+  
+  return SYSTEM_PROMPT
+    .replace('{monthExpense}', monthData.expense)
+    .replace('{monthIncome}', monthData.income)
+    .replace('{goalsCount}', state.goals.length)
+    .replace('{goalsInfo}', goalsInfo);
+}
+
+async function callAI(userMessage) {
+  try {
+    const response = await fetch(API_CONFIG.endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${API_CONFIG.apiKey}`
+      },
+      body: JSON.stringify({
+        model: API_CONFIG.model,
+        messages: [
+          { role: 'system', content: buildSystemPrompt() },
+          ...conversationHistory,
+          { role: 'user', content: userMessage }
+        ],
+        temperature: 0.8,
+        top_p: 0.8,
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`API调用失败: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data.choices[0].message.content;
+  } catch (error) {
+    console.error('AI API 调用错误:', error);
+    return '网络好像有点问题，小招暂时联系不上大脑 😅 稍后再试试？';
+  }
+}
+
+function parseAIResponse(text) {
+  const suggestionMatch = text.match(/【建议按钮】([^\[]+)/);
+  let suggestions = null;
+  let action = null;
+  let cleanText = text;
+
+  if (suggestionMatch) {
+    const buttonsStr = suggestionMatch[1].trim();
+    const buttons = buttonsStr.split('||').map(btn => {
+      const parts = btn.split('|');
+      return { text: parts[0].trim(), label: (parts[1] || parts[0]).trim() };
+    }).filter(b => b.text);
+    if (buttons.length > 0) {
+      suggestions = buttons;
+    }
+  }
+
+  const actionMatch = text.match(/【ACTION】(.+?)(?=【|$)/i);
+  if (actionMatch) {
+    const actionStr = actionMatch[1].trim();
+    const parts = actionStr.split('|');
+    action = {
+      type: parts[0].trim(),
+      params: parts.slice(1).map(p => p.trim())
+    };
+  }
+
+  cleanText = text.replace(/【建议按钮】[^\[]+/g, '').replace(/【ACTION】.+?(?=【|$)/gi, '').replace(/\n{3,}/g, '\n\n').trim();
+
+  return { text: cleanText, suggestions, action };
+}
+
+function executeAction(action) {
+  if (!action || !action.type) return null;
+
+  const { type, params } = action;
+  const catIcon = { food:'🍜', transport:'🚌', entertainment:'🎮', study:'📚', shopping:'🛍️', other:'📦' };
+
+  try {
+    switch (type) {
+      case 'expense': {
+        const [amount, category, note] = params;
+        const amountNum = parseFloat(amount);
+        if (isNaN(amountNum) || amountNum <= 0) return { success: false, message: '金额格式错误' };
+
+        const record = {
+          id: Date.now(),
+          type: 'expense',
+          amount: amountNum,
+          category: category || 'other',
+          note: note || category || '消费',
+          date: new Date().toISOString()
+        };
+        state.records.unshift(record);
+        saveRecords();
+
+        const cat = CAT[category] || CAT.other;
+        const monthData = getMonthData();
+        const catTotals = getCatTotals();
+        const catTotal = catTotals[category] || 0;
+        const pct = monthData.expense > 0 ? Math.round(catTotal / monthData.expense * 100) : 0;
+
+        let extraMsg = '';
+        if (category === 'food' && pct > 0) {
+          if (pct > 50) {
+            extraMsg = `\n\n📊 本月餐饮已花 ¥${catTotal}，占总支出 ${pct}%，有点高哦 🍜`;
+          } else {
+            extraMsg = `\n\n📊 本月餐饮共 ¥${catTotal}，占总支出 ${pct}%，继续保持～`;
+          }
+        }
+
+        return {
+          success: true,
+          message: `✅ 已记录！${catIcon[category] || '📦'} ${note || category} ¥${amountNum}${extraMsg}`
+        };
+      }
+
+      case 'income': {
+        const [amount, note] = params;
+        const amountNum = parseFloat(amount);
+        if (isNaN(amountNum) || amountNum <= 0) return { success: false, message: '金额格式错误' };
+
+        const record = {
+          id: Date.now(),
+          type: 'income',
+          amount: amountNum,
+          category: 'income',
+          note: note || '收入',
+          date: new Date().toISOString()
+        };
+        state.records.unshift(record);
+        saveRecords();
+
+        const monthData = getMonthData();
+        return {
+          success: true,
+          message: `💰 已记录收入！¥${amountNum}（${note || '收入'}）\n\n本月总收入 ¥${monthData.income}，支出 ¥${monthData.expense}，结余 ¥${monthData.income - monthData.expense}`
+        };
+      }
+
+      case 'create_goal': {
+        const [name, target] = params;
+        const targetNum = parseFloat(target);
+        if (isNaN(targetNum) || targetNum < 10) return { success: false, message: '目标金额至少10元' };
+
+        if (name.includes('存') && !name.includes('买') && !name.includes('旅行') && !name.includes('旅游') && !name.includes('相机') && !name.includes('手机') && !name.includes('电脑') && !name.includes('耳机') && !name.includes('鞋子') && !name.includes('衣服') && !name.includes('游戏机') && !name.includes('平板') && !name.includes('演唱会')) {
+          if (state.goals.length > 0) {
+            return {
+              success: false,
+              message: `你是想存入现有目标，还是创建新目标呢？\n\n现有目标：${state.goals.map(g => `${g.emoji} ${g.name}`).join('、')}\n\n如果想存入，请说"存${targetNum}到XX目标"；如果想创建新目标，请说"我想存钱买XX，预算${targetNum}"`
+            };
+          }
+        }
+
+        const emojiMap = { 耳机:'🎧', 手机:'📱', 电脑:'💻', 相机:'📷', 旅游:'✈️', 旅行:'✈️', 鞋子:'👟', 衣服:'👕', 游戏机:'🎮', 平板:'📲', 演唱会:'🎤' };
+        let emoji = '🎯';
+        for (const [key, val] of Object.entries(emojiMap)) {
+          if (name.includes(key)) { emoji = val; break; }
+        }
+
+        const color = COLORS[state.goals.length % COLORS.length];
+        const goal = { id: Date.now(), name, target: targetNum, current: 0, emoji, color };
+        state.goals.push(goal);
+        saveGoals();
+
+        const months = Math.ceil(targetNum / 200);
+        return {
+          success: true,
+          message: `🎯 存钱目标已创建！\n\n「${name}」${emoji} 目标 ¥${targetNum}\n\n按每月存 ¥200，大约 ${months} 个月后就能达成！加油 💪\n\n小招建议：生活费一到账，先把200元转到存钱账户，当作不存在～`
+        };
+      }
+
+      case 'deposit_goal': {
+        const [amount, goalName] = params;
+        const amountNum = parseFloat(amount);
+        if (isNaN(amountNum) || amountNum <= 0) return { success: false, message: '金额格式错误' };
+
+        if (state.goals.length === 0) {
+          return { success: false, message: '还没有存钱目标，先创建一个吧！比如："我想存钱买耳机，预算800"' };
+        }
+
+        let targetGoal = state.goals[0];
+        if (goalName) {
+          const found = state.goals.find(g => g.name.includes(goalName) || goalName.includes(g.name));
+          if (found) targetGoal = found;
+        }
+
+        targetGoal.current = Math.min(targetGoal.current + amountNum, targetGoal.target);
+        saveGoals();
+
+        const pct = Math.round(targetGoal.current / targetGoal.target * 100);
+        if (pct >= 100) {
+          setMascot('celebrate', 3000);
+          return {
+            success: true,
+            message: `🎉🎉 目标达成！！\n\n"${targetGoal.name}" ${targetGoal.emoji} 终于存够了！\n\n你真棒！💪 要不要开始下一个目标？`
+          };
+        }
+
+        return {
+          success: true,
+          message: `💰 已向「${targetGoal.name}」存入 ¥${amountNum}！\n\n进度：${pct}%（¥${targetGoal.current} / ¥${targetGoal.target}）\n还差 ¥${(targetGoal.target - targetGoal.current).toFixed(0)}，继续加油～`
+        };
+      }
+
+      case 'query_bill': {
+        const monthData = getMonthData();
+        const catTotals = getCatTotals();
+        const catSorted = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+        const balance = monthData.income - monthData.expense;
+        const weekData = getWeekData();
+
+        const barHTML = weekData.map(d => {
+          const expH = Math.max(Math.round(d.expense / Math.max(monthData.expense, 1) * 70), 2);
+          const incH = Math.max(Math.round(d.income / Math.max(monthData.income, 1) * 70), 2);
+          return `<div class="bar-col"><div style="display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:flex-end;height:70px"><div class="bar-stk bar-exp" style="height:${expH}px"></div><div class="bar-stk bar-inc" style="height:${incH}px"></div></div><div class="bar-lbl">${d.label}</div></div>`;
+        }).join('');
+
+        const catHTML = catSorted.slice(0, 5).map(([cat, amt]) => {
+          const info = CAT[cat] || CAT.other;
+          const pct = monthData.expense > 0 ? Math.round(amt / monthData.expense * 100) : 0;
+          return `<div class="cat-item"><div class="cat-icon">${info.icon}</div><div class="cat-name">${info.label}</div><div class="cat-bar-bg"><div class="cat-bar-fill" style="width:${pct}%;background:${info.color}"></div></div><div class="cat-pct">${pct}%</div></div>`;
+        }).join('');
+
+        return {
+          success: true,
+          isCard: true,
+          cardHTML: `<div class="card">
+            <div class="card-title">📅 近7天收支</div>
+            <div class="bar-chart">${barHTML}</div>
+            <div style="display:flex;gap:12px;justify-content:center;margin-top:4px;font-size:11px;color:var(--muted)">
+              <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#E53935;border-radius:2px"></span>支出</span>
+              <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#43A047;border-radius:2px"></span>收入</span>
+            </div>
+          </div>
+          <div class="card" style="margin-top:8px">
+            <div class="card-title">📊 支出结构</div>
+            ${catHTML || '<div style="color:var(--muted);font-size:13px">暂无支出记录</div>'}
+          </div>`,
+          message: `📊 ${new Date().getMonth() + 1}月账单\n\n支出 ¥${monthData.expense} | 收入 ¥${monthData.income} | 结余 ${balance >= 0 ? '+' : '-'}¥${Math.abs(balance)}`
+        };
+      }
+
+      case 'query_goals': {
+        if (state.goals.length === 0) {
+          return {
+            success: true,
+            message: '还没有存钱目标哦！告诉我想存什么，比如："我想存钱买耳机，预算800"'
+          };
+        }
+
+        const extras = state.goals.map(g => {
+          const pct = Math.round(g.current / g.target * 100);
+          const remaining = Math.round(g.target - g.current);
+          const topClass = g.color;
+          return `<div class="goal-card">
+            <div class="gcard-top ${g.color}"></div>
+            <div class="gcard-header">
+              <div class="gcard-name">${g.emoji} ${g.name}</div>
+              <div class="gcard-emoji">${g.emoji}</div>
+            </div>
+            <div class="gcard-amounts">
+              <div class="gcard-cur">¥${g.current.toFixed(0)}</div>
+              <div class="gcard-total">/ ¥${g.target.toFixed(0)}</div>
+            </div>
+            <div class="prog-bg"><div class="prog-fill ${topClass}" style="width:${pct}%"></div></div>
+            <div class="gcard-meta">
+              <span class="gcard-pct">${pct}%</span>
+              <span class="gcard-remaining">还差 ¥${remaining}</span>
+            </div>
+            ${pct < 100 ? `<div class="gcard-btns">
+              <button class="dep-btn" onclick="suggest('存50到${g.name}')">+¥50</button>
+              <button class="dep-btn" onclick="suggest('存100到${g.name}')">+¥100</button>
+              <button class="dep-btn" onclick="suggest('存200到${g.name}')">+¥200</button>
+              <button class="dep-btn custom" onclick="suggest('自定义存入到${g.name}')">自定义</button>
+            </div>` : ''}
+          </div>`;
+        });
+
+        const totalSaved = state.goals.reduce((s, g) => s + g.current, 0);
+        const totalTarget = state.goals.reduce((s, g) => s + g.target, 0);
+
+        return {
+          success: true,
+          isCard: true,
+          cardHTML: `<div style="display:flex;flex-direction:column;gap:8px">${extras.join('')}</div>`,
+          message: `🎯 当前存钱目标（${state.goals.length}个）\n\n已存总额 ¥${totalSaved}，目标总额 ¥${totalTarget}`
+        };
+      }
+
+      default:
+        return null;
+    }
+  } catch (error) {
+    console.error('executeAction error:', error);
+    return { success: false, message: '处理时出了点小问题 😅' };
+  }
+}
+
+function updateConversationHistory(userMsg, botMsg) {
+  conversationHistory.push({ role: 'user', content: userMsg });
+  conversationHistory.push({ role: 'assistant', content: botMsg });
+  if (conversationHistory.length > 20) {
+    conversationHistory = conversationHistory.slice(-20);
+  }
+}
+
+// ============ MASCOT EXPRESSIONS ============
+const MASCOTS = {
+  normal:'🐱',
+  analyzing:'🔍',
+  thinking:'💭',
+  celebrate:'🎉',
+  excited:'✨',
+  sad:'😢',
+  happy:'😊',
+  surprised:'😮',
+  wink:'😉',
+  love:'😻',
+  study:'📖',
+  money:'💰',
+};
+
+function setMascot(expr, duration){
+  const avatar = document.getElementById('header-avatar');
+  const old = avatar.textContent;
+  avatar.textContent = MASCOTS[expr] || MASCOTS.normal;
+  avatar.style.animation = 'none';
+  avatar.offsetHeight; // reflow
+  if(expr==='analyzing') avatar.style.animation='float 2s ease-in-out infinite';
+  else if(expr==='celebrate') avatar.style.animation='heartBeat 1.5s ease-in-out';
+  else if(expr==='excited') avatar.style.animation='bounce 0.6s ease infinite';
+  else avatar.style.animation='float 3s ease-in-out infinite';
+  if(duration){
+    setTimeout(()=>{avatar.textContent=old;avatar.style.animation='float 3s ease-in-out infinite'},duration);
+  }
+}
+
+// ============ INIT ============
+window.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('streak-count').textContent = state.streakDays;
+  if(!state.welcomeShown){
+    document.getElementById('welcome-overlay').style.display = 'flex';
+  } else {
+    document.getElementById('welcome-overlay').classList.add('hidden');
+    setTimeout(()=>{document.getElementById('welcome-overlay').style.display='none'},500);
+    initChat();
+  }
+
+  // Scroll button visibility
+  const chatArea = document.getElementById('chat-area');
+  chatArea.addEventListener('scroll',()=>{
+    const btn = document.getElementById('scroll-btn');
+    const nearBottom = chatArea.scrollHeight - chatArea.scrollTop - chatArea.clientHeight < 100;
+    btn.classList.toggle('show', !nearBottom);
+  });
+});
+
+function startChat(){
+  const overlay = document.getElementById('welcome-overlay');
+  overlay.classList.add('hidden');
+  localStorage.setItem('zhao_welcome_shown','true');
+  setTimeout(()=>{overlay.style.display='none';initChat()},500);
+}
+
+function initChat(){
+  const area = document.getElementById('chat-area');
+  area.innerHTML = '';
+
+  // Welcome message
+  const card = createCard('');
+  card.innerHTML = `
+    <div class="intro-card">
+      <div class="intro-mascot">🐱</div>
+      <div class="intro-title">你好！我是小招 💕</div>
+      <div class="intro-desc">你的大学生理财陪伴搭子！说说话，就能管好钱～</div>
+      <div class="intro-features">
+        <div class="intro-feat"><div class="intro-feat-icon" style="background:#FFEBEE">💸</div><span><b>记账</b>："今天吃饭28元"</span></div>
+        <div class="intro-feat"><div class="intro-feat-icon" style="background:#E8F5E9">🎯</div><span><b>存钱</b>："帮我攒钱买耳机"</span></div>
+        <div class="intro-feat"><div class="intro-feat-icon" style="background:#E3F2FD">📊</div><span><b>分析</b>："本月花了多少"</span></div>
+        <div class="intro-feat"><div class="intro-feat-icon" style="background:#FFF3E0">📚</div><span><b>理财</b>："什么是基金"</span></div>
+      </div>
+    </div>
+  `;
+  area.appendChild(card);
+
+  // Quick suggestions
+  const sugg = document.createElement('div');
+  sugg.className = 'quick-suggestions';
+  sugg.innerHTML = `
+    <button class="suggestion-btn" onclick="suggest('今天吃饭28元')">💸 记账</button>
+    <button class="suggestion-btn" onclick="suggest('帮我攒钱买耳机')">🎯 创建目标</button>
+    <button class="suggestion-btn" onclick="suggest('本月花了多少')">📊 查看月报</button>
+    <button class="suggestion-btn" onclick="suggest('什么是基金')">📚 理财知识</button>
+    <button class="suggestion-btn" onclick="suggest('我这个月超支了怎么办')">😣 超支了</button>
+  `;
+  area.appendChild(sugg);
+
+  // Greeting after delay
+  setTimeout(()=>{
+    addBot('有问题，尽管问我！😊 记账、存钱、理财知识，我都在行～',[{type:'suggestions',buttons:[{text:'今天吃饭28元',label:'💸 试记账'},{text:'什么是基金',label:'📚 学理财'}]}]);
+  },800);
+}
+
+function suggest(text){
+  document.getElementById('chat-input').value = text;
+  sendMessage();
+}
+
+function scrollBottomNow(){
+  const a = document.getElementById('chat-area');
+  a.scrollTo({top:a.scrollHeight,behavior:'smooth'});
+}
+
+// ============ CHAT CORE ============
+function addBot(text,extras){
+  const area = document.getElementById('chat-area');
+  const wrap = document.createElement('div');
+  wrap.className = 'msg-wrap bot';
+
+  let extraHTML = '';
+  if(extras && extras.length){
+    extraHTML = extras.map(e => {
+      if(e.type === 'card') return e.html;
+      if(e.type === 'suggestions') return `<div class="quick-suggestions">${e.buttons.map(b=>`<button class="suggestion-btn" onclick="suggest('${b.text}')">${b.label}</button>`).join('')}</div>`;
+      if(e.type === 'actions') return `<div class="action-btns">${e.buttons.map(b=>`<button class="action-btn ${b.cls||''}" onclick="suggest('${b.text}')">${b.icon} ${b.label}</button>`).join('')}</div>`;
+      return '';
+    }).join('');
+  }
+
+  wrap.innerHTML = `
+    <div class="msg-avatar">🐱</div>
+    <div class="msg-bubble">
+      <div class="msg-content">${formatText(text)}${extraHTML ? '<div style="margin-top:8px">'+extraHTML+'</div>' : ''}</div>
+    </div>
+  `;
+  area.appendChild(wrap);
+  scrollBottom();
+
+  if(!extras || !extras.find(e=>e.type==='suggestions')){
+    addSuggestions();
+  }
+}
+
+function addUser(text){
+  const area = document.getElementById('chat-area');
+  const wrap = document.createElement('div');
+  wrap.className = 'msg-wrap user';
+  wrap.innerHTML = `
+    <div class="msg-avatar">😊</div>
+    <div class="msg-bubble">
+      <div class="msg-content">${escHtml(text)}</div>
+    </div>
+  `;
+  area.appendChild(wrap);
+  scrollBottom();
+}
+
+function addSuggestions(){
+  const area = document.getElementById('chat-area');
+  const sugg = document.createElement('div');
+  sugg.className = 'quick-suggestions';
+  sugg.innerHTML = `
+    <button class="suggestion-btn" onclick="suggest('再记一笔')">➕ 再记一笔</button>
+    <button class="suggestion-btn" onclick="suggest('看看我的存钱目标')">🎯 查目标</button>
+    <button class="suggestion-btn" onclick="suggest('本月花了多少')">📊 本月账单</button>
+    <button class="suggestion-btn" onclick="suggest('什么是基金')">📚 理财知识</button>
+  `;
+  area.appendChild(sugg);
+  scrollBottom();
+}
+
+function createCard(inner){return document.createElement('div')}
+function formatText(t){return t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>').replace(/•/g,'&bull;')}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function scrollBottom(){setTimeout(()=>{const a=document.getElementById('chat-area');a.scrollTo({top:a.scrollHeight,behavior:'smooth'})},50)}
+
+function showTyping(){
+  setMascot('analyzing');
+  const area = document.getElementById('chat-area');
+  const wrap = document.createElement('div');
+  wrap.className = 'typing-wrap';
+  wrap.id = 'typing-msg';
+  wrap.innerHTML = `<div class="msg-avatar">🔍</div><div class="typing-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+  area.appendChild(wrap);
+  scrollBottom();
+}
+function removeTyping(){
+  const el = document.getElementById('typing-msg');
+  if(el) el.remove();
+  setMascot('normal');
+}
+
+function handleKey(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}
+}
+function autoResize(el){
+  el.style.height='auto';
+  el.style.height=Math.min(el.scrollHeight,100)+'px';
+}
+
+// ============ SEND ============
+function sendMessage(){
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value='';
+  input.style.height='auto';
+  addUser(text);
+  showTyping();
+
+  const delay = 300+Math.random()*300;
+  setTimeout(async ()=>{
+    const aiResponse = await callAI(text);
+    removeTyping();
+    handleAIResponse(aiResponse, text);
+  },delay);
+}
+
+async function handleAIResponse(aiText, userText) {
+  const parsed = parseAIResponse(aiText);
+  
+  let actionResult = null;
+  let extras = [];
+  
+  if (parsed.action) {
+    actionResult = executeAction(parsed.action);
+  }
+  
+  if (parsed.suggestions && parsed.suggestions.length > 0) {
+    extras = [{ type: 'suggestions', buttons: parsed.suggestions }];
+  }
+  
+  let displayText = parsed.text;
+  
+  if (actionResult) {
+    if (actionResult.success) {
+      setMascot('money', 2000);
+      
+      if (actionResult.message) {
+        const textHasActionContent = parsed.text.includes('已记录') || 
+                                     parsed.text.includes('目标') || 
+                                     parsed.text.includes('存') ||
+                                     parsed.text.includes('账单') ||
+                                     parsed.text.includes('支出') ||
+                                     parsed.text.includes('收入');
+        
+        if (textHasActionContent && parsed.text.length > 30) {
+          displayText = parsed.text;
+        } else {
+          displayText = actionResult.message;
+        }
+      }
+      
+      if (actionResult.isCard && actionResult.cardHTML) {
+        extras.unshift({ type: 'card', html: actionResult.cardHTML });
+      }
+    } else {
+      setMascot('sad', 2000);
+      displayText = actionResult.message + '\n\n' + (parsed.text || '');
+    }
+  } else {
+    setMascot('happy', 2000);
+  }
+  
+  addBot(displayText, extras);
+  updateConversationHistory(userText, aiText);
+}
+
+// ============ INTENT ENGINE ============
+function processMessage(text){
+  const lower = text.toLowerCase();
+
+  // === GREETING ===
+  if(/^[你好|hi|hello|嗨|早|哈喽|在|在吗|好呀]*$/i.test(text) || lower==='hi' || lower==='hello' || lower.includes('你好') || lower.includes('在吗') || lower==='嗨' || lower==='好' || lower.includes('早上好') || lower.includes('晚上好')){
+    const greetings = [
+      '你好呀！😊 我是小招，你的理财搭子～记账、攒钱、分析消费，有问题尽管问我！',
+      '嗨！💰 有什么财务问题要聊吗？小招最擅长记账、存钱、理财知识～',
+      '哈喽～我是小招！✨ 直接告诉我想做什么就行，比如"今天花了XX元"、"想买XX"～',
+    ];
+    const reply = greetings[Math.floor(Math.random()*greetings.length)];
+    setMascot('happy',2000);
+    addBot(reply);
+    return;
+  }
+
+  // === EXPENSE RECORD ===
+  if(isExpenseIntent(text)){
+    setMascot('money',2000);
+    const result = parseExpense(text);
+    if(result.success){
+      state.records.unshift(result.record);
+      saveRecords();
+      const cat = CAT[result.record.category]||CAT.other;
+      const monthData = getMonthData();
+      const catTotal = getCatTotals();
+      const foodTotal = catTotal.food||0;
+      const foodPct = monthData.expense>0?Math.round(foodTotal/monthData.expense*100):0;
+      let reply = `✅ 已记录！**${cat.icon} ${result.record.note} ¥${result.record.amount}**\n\n`;
+      if(result.record.category==='food'&&foodPct>0){
+        if(foodPct>50){
+          reply += `📊 本月餐饮已花 **¥${foodTotal}**，占总支出 **${foodPct}%**，有点高哦 🍜\n`;
+        } else {
+          reply += `📊 本月餐饮共 **¥${foodTotal}**，占总支出 **${foodPct}%**，继续保持～`;
+        }
+      }
+      addBot(reply,[{type:'suggestions',buttons:[{text:'再记一笔',label:'➕ 继续记账'},{text:'本月花了多少',label:'📊 看月报'},{text:'看看我的存钱目标',label:'🎯 查目标'}]}]);
+    } else {
+      addBot(`记账好像没识别到金额 🤔\n\n可以这样说：\n• "今天吃饭28元"\n• "奶茶15块"\n• "买书花了80"\n\n试试再说一遍？`);
+    }
+    return;
+  }
+
+  // === INCOME RECORD ===
+  if(isIncomeIntent(text)){
+    setMascot('celebrate',2000);
+    const result = parseIncome(text);
+    if(result.success){
+      state.records.unshift(result.record);
+      saveRecords();
+      const monthData = getMonthData();
+      addBot(`💰 已记录收入！**¥${result.record.amount}**（${result.record.note}）\n\n本月总收入 **¥${monthData.income}**，支出 **¥${monthData.expense}**，结余 **¥${monthData.income-monthData.expense}**`,[{type:'suggestions',buttons:[{text:'继续记录',label:'➕ 继续记账'},{text:'本月花了多少',label:'📊 查看月报'}]}]);
+    } else {
+      addBot(`收入记录没识别到金额 😅\n可以这样说：\n• "收到生活费2000"\n• "兼职赚了300"\n• "奖学金到账1000"`);
+    }
+    return;
+  }
+
+  // === GOAL CREATE ===
+  if(isGoalCreateIntent(text)){
+    setMascot('excited',2000);
+    const result = parseGoalCreate(text);
+    if(result.success){
+      const color = COLORS[state.goals.length%COLORS.length];
+      state.goals.push({id:Date.now(),name:result.name,target:result.target,current:0,emoji:result.emoji||'🎯',color});
+      saveGoals();
+      const months = Math.ceil(result.target/200);
+      addBot(`🎯 存钱目标已创建！\n\n**「${result.name}」** ${result.emoji||'🎯'} 目标 ¥${result.target}\n\n按每月存 **¥200**，大约 **${months}个月** 后就能达成！加油 💪\n\n小招建议：生活费一到账，先把200元转到存钱账户，当作不存在～`,[
+        {type:'actions',buttons:[{text:'现在存100',label:'💰 存入100',cls:'green'},{text:'看看其他目标',label:'🎯 查看全部目标'}]}
+      ]);
+    } else {
+      addBot(`创建目标需要告诉我两件事：\n• 想买/存什么（目标名）\n• 大概多少钱\n\n比如："我想存钱买耳机，预算800"`,[{type:'suggestions',buttons:[{text:'我想存钱买耳机，预算800',label:'🎯 试一下'}]}]);
+    }
+    return;
+  }
+
+  // === GOAL DEPOSIT ===
+  if(isGoalDepositIntent(text)){
+    setMascot('money',2000);
+    const result = parseGoalDeposit(text);
+    if(result.success){
+      if(state.goals.length===0){
+        addBot('还没有存钱目标，先创建一个吧！比如："我想存钱买耳机，预算800"',[{type:'suggestions',buttons:[{text:'我想存钱买耳机，预算800',label:'🎯 创建目标'}]}]);
+        return;
+      }
+      let targetGoal = null;
+      if(result.goalName){
+        targetGoal = state.goals.find(g=>g.name.includes(result.goalName)||result.goalName.includes(g.name));
+      }
+      if(!targetGoal) targetGoal = state.goals[0];
+      targetGoal.current = Math.min(targetGoal.current+result.amount,targetGoal.target);
+      saveGoals();
+      const pct = Math.round(targetGoal.current/targetGoal.target*100);
+      if(pct>=100){
+        setMascot('celebrate',3000);
+        addBot(`🎉🎉 **目标达成！！**\n\n"${targetGoal.name}" ${targetGoal.emoji} 终于存够了！\n\n你真棒！💪 要不要开始下一个目标？`);
+      } else {
+        addBot(`💰 已向「${targetGoal.name}」存入 **¥${result.amount}**！\n\n进度：**${pct}%**（¥${targetGoal.current} / ¥${targetGoal.target}）\n还差 **¥${(targetGoal.target-targetGoal.current).toFixed(0)}**，继续加油～`,[{type:'suggestions',buttons:[{text:'再存100',label:'💰 继续存'},{text:'查看所有目标',label:'🎯 看全部目标'}]}]);
+      }
+    } else {
+      addBot(`请告诉我要存多少钱～比如："存100" 或 "存200到耳机目标"`,[{type:'suggestions',buttons:[{text:'存100',label:'💰 存100'},{text:'存200',label:'💰 存200'}]}]);
+    }
+    return;
+  }
+
+  // === GOAL QUERY ===
+  if(isGoalQueryIntent(text)){
+    if(state.goals.length===0){
+      addBot('还没有存钱目标哦！告诉我想存什么，比如："我想存钱买耳机，预算800"',[{type:'suggestions',buttons:[{text:'我想存钱买耳机，预算800',label:'🎯 创建目标'}]}]);
+      return;
+    }
+    let extras = state.goals.map(g=>{
+      const pct = Math.round(g.current/g.target*100);
+      const remaining = Math.round(g.target - g.current);
+      const topClass = {pp:'pp',co:'co',te:'te',go:'go'}[g.color];
+      return `<div class="goal-card">
+        <div class="gcard-top ${g.color}"></div>
+        <div class="gcard-header">
+          <div class="gcard-name">${g.emoji} ${g.name}</div>
+          <div class="gcard-emoji">${g.emoji}</div>
+        </div>
+        <div class="gcard-amounts">
+          <div class="gcard-cur">¥${g.current.toFixed(0)}</div>
+          <div class="gcard-total">/ ¥${g.target.toFixed(0)}</div>
+        </div>
+        <div class="prog-bg"><div class="prog-fill ${topClass}" style="width:${pct}%"></div></div>
+        <div class="gcard-meta">
+          <span class="gcard-pct">${pct}%</span>
+          <span class="gcard-remaining">还差 ¥${remaining}</span>
+        </div>
+        ${pct<100?`<div class="gcard-btns">
+          <button class="dep-btn" onclick="suggest('存50到${g.name}')">+¥50</button>
+          <button class="dep-btn" onclick="suggest('存100到${g.name}')">+¥100</button>
+          <button class="dep-btn" onclick="suggest('存200到${g.name}')">+¥200</button>
+          <button class="dep-btn custom" onclick="suggest('自定义存入到${g.name}')">自定义</button>
+        </div>`:''}
+      </div>`;
+    });
+    const totalSaved = state.goals.reduce((s,g)=>s+g.current,0);
+    const totalTarget = state.goals.reduce((s,g)=>s+g.target,0);
+    addBot(`🎯 **当前存钱目标**（${state.goals.length}个）\n\n已存总额 **¥${totalSaved}**，目标总额 **¥${totalTarget}**`,[
+      {type:'card',html:`<div style="display:flex;flex-direction:column;gap:8px">${extras.join('')}</div>`},
+      {type:'suggestions',buttons:[{text:'我想存钱买耳机，预算800',label:'🆕 新建目标'},{text:'本月花了多少',label:'📊 查看月报'}]}
+    ]);
+    return;
+  }
+
+  // === CUSTOM DEPOSIT ===
+  if(text.includes('自定义存入')||text.includes('手动存')){
+    const amount = parseFloat(text.match(/(\d+)/)?.[1]||'0');
+    if(amount>0&&state.goals.length>0){
+      const g = state.goals[0];
+      g.current = Math.min(g.current+amount,g.target);
+      saveGoals();
+      const pct = Math.round(g.current/g.target*100);
+      addBot(`💰 已向「${g.name}」存入 **¥${amount}**！进度 ${pct}%`,[{type:'suggestions',buttons:[{text:'继续存',label:'💰 再存点'},{text:'查看目标',label:'🎯 查看'}]}]);
+    } else {
+      addBot('请这样告诉我："存200" 或 "存100到耳机"',[{type:'suggestions',buttons:[{text:'存100',label:'💰 存100'}]}]);
+    }
+    return;
+  }
+
+  // === MONTHLY SUMMARY ===
+  if(isMonthSummaryIntent(text)){
+    const monthData = getMonthData();
+    const catTotals = getCatTotals();
+    const catSorted = Object.entries(catTotals).sort((a,b)=>b[1]-a[1]);
+    const balance = monthData.income-monthData.expense;
+    const weekData = getWeekData();
+
+    const barHTML = weekData.map(d=>{
+      const expH = Math.max(Math.round(d.expense/Math.max(monthData.expense,1)*70),2);
+      const incH = Math.max(Math.round(d.income/Math.max(monthData.income,1)*70),2);
+      return `<div class="bar-col"><div style="display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:flex-end;height:70px"><div class="bar-stk bar-exp" style="height:${expH}px"></div><div class="bar-stk bar-inc" style="height:${incH}px"></div></div><div class="bar-lbl">${d.label}</div></div>`;
+    }).join('');
+
+    const catHTML = catSorted.slice(0,5).map(([cat,amt])=>{
+      const info = CAT[cat]||CAT.other;
+      const pct = monthData.expense>0?Math.round(amt/monthData.expense*100):0;
+      return `<div class="cat-item"><div class="cat-icon">${info.icon}</div><div class="cat-name">${info.label}</div><div class="cat-bar-bg"><div class="cat-bar-fill" style="width:${pct}%;background:${info.color}"></div></div><div class="cat-pct">${pct}%</div></div>`;
+    }).join('');
+
+    const balColor = balance>=0?'var(--green)':'var(--coral)';
+    const balSign = balance>=0?'+':'-';
+
+    addBot(`📊 **${new Date().getMonth()+1}月账单**\n\n支出 **¥${monthData.expense}** | 收入 **¥${monthData.income}** | 结余 **${balSign}¥${Math.abs(balance)}**`,[
+      {type:'card',html:`<div class="card">
+        <div class="card-title">📅 近7天收支</div>
+        <div class="bar-chart">${barHTML}</div>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:4px;font-size:11px;color:var(--muted)">
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#E53935;border-radius:2px"></span>支出</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#43A047;border-radius:2px"></span>收入</span>
+        </div>
+      </div>
+      <div class="card" style="margin-top:8px">
+        <div class="card-title">📊 支出结构</div>
+        ${catHTML||'<div style="color:var(--muted);font-size:13px">暂无支出记录</div>'}
+      </div>`},
+      {type:'suggestions',buttons:[{text:'再记一笔',label:'💸 记账'},{text:'分析我的消费习惯',label:'🔍 详细分析'},{text:'设置一个存钱目标',label:'🎯 存钱'}]}
+    ]);
+    return;
+  }
+
+  // === OVERDRAFT / ANALYSIS ===
+  if(isOverdraftIntent(text)||text.includes('分析')||text.includes('消费习惯')){
+    const monthData = getMonthData();
+    const catTotals = getCatTotals();
+    const catSorted = Object.entries(catTotals).sort((a,b)=>b[1]-a[1]);
+
+    if(catSorted.length===0){
+      addBot('还没记账呢，先记几笔消费吧！比如："今天吃饭28元"',[{type:'suggestions',buttons:[{text:'今天吃饭28元',label:'💸 记账'}]}]);
+      return;
+    }
+
+    const topCat = catSorted[0];
+    const topCatInfo = CAT[topCat[0]]||{icon:'📦',label:topCat[0],color:'#B2BEC3'};
+    const topPct = monthData.expense>0?Math.round(topCat[1]/monthData.expense*100):0;
+
+    let advice = '';
+    if(topCat[0]==='food'){
+      if(topPct>50){
+        advice = `🍜 餐饮占比 **${topPct}%** 偏高，建议参考**50/30/20法则**：\n• 50% 必要支出（餐饮+交通）\n• 30% 娱乐享受\n• 20% **强制储蓄**\n\n外卖换成食堂，每周省1-2顿，钱就回来了～`;
+      } else {
+        advice = `🍜 餐饮占比 **${topPct}%**，控制得不错！`;
+      }
+    } else if(topCat[0]==='entertainment'){
+      advice = `🎮 娱乐支出 **¥${topCat[1]}**，占 **${topPct}%**。娱乐重要但别超预算～`;
+    } else if(topCat[0]==='shopping'){
+      advice = `🛍️ 购物花了 **¥${topCat[1]}**。购物前可以问自己："不买它会怎样？"`;
+    } else {
+      advice = `📊 最大支出是 **${topCatInfo.label}**，占 **${topPct}%**。`;
+    }
+
+    addBot(`🔍 **消费分析**\n\n本月总支出 **¥${monthData.expense}**，共 ${state.records.filter(r=>{const d=new Date(r.date);const n=new Date();return r.type==='expense'&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()}).length} 笔\n\n${advice}`,[
+      {type:'suggestions',buttons:[{text:'设置存钱目标',label:'🎯 帮我攒钱'},{text:'有什么好建议吗',label:'💡 省钱的招'},{text:'继续记账',label:'💸 再记一笔'}]}
+    ]);
+    return;
+  }
+
+  // === QUIZ ===
+  if(text.includes('测验')||text.includes('答题')||text.includes('题目')||text.includes('闯关')){
+    setMascot('study',2000);
+    loadQuiz();
+    return;
+  }
+
+  // === TIPS ===
+  if(text.includes('技巧')||text.includes('小技巧')||text.includes('省钱')){
+    showTips();
+    return;
+  }
+
+  // === KNOWLEDGE: FUND ===
+  if(isFundIntent(text)){
+    setMascot('study',2000);
+    addBot(`📈 **基金入门指南**\n\n大学生最适合从**指数基金**开始：\n\n**什么是基金？**\n把大家的钱汇总在一起，由基金经理统一投资股票/债券，分散风险\n\n**为什么适合大学生？**\n• 无需选股，省心\n• 每月100元起，适合小额\n• 长期持有收益可观（历史年化约8-10%）\n\n**推荐从这些开始：**\n• 货币基金（余额宝类）：随存随取，年化2-3%\n• 宽基指数基金（沪深300、中证500）：适合定投\n\n**⚠️ 绝对不要碰：**\n个股短线、期货、杠杆、加密货币——这些风险远超你的承受范围！`,[
+      {type:'actions',buttons:[{text:'什么是定投',label:'📚 定投是什么'},{text:'设置存钱目标',label:'🎯 开始攒钱'}]}
+    ]);
+    return;
+  }
+
+  // === KNOWLEDGE: DCA ===
+  if(isDCAIntent(text)){
+    addBot(`📆 **定投是什么？**\n\n**定投 = 定期定额投资**\n\n每月固定日期，投固定金额到基金里，不管涨跌\n\n**为什么有效？（微笑曲线）**\n• 市场跌了：同样的钱买更多份额\n• 市场涨了：份额在增值\n• 长期下来，成本被摊平，风险降低\n\n**大学生适合吗？**\n非常适合！每月投 **100-300元**，用闲钱坚持3-5年，既能存钱又能学习理财～`,[
+      {type:'suggestions',buttons:[{text:'什么是基金',label:'📚 基金基础'},{text:'设置存钱目标',label:'🎯 开始攒钱'}]}
+    ]);
+    return;
+  }
+
+  // === KNOWLEDGE: YUEBAO ===
+  if(text.includes('余额宝')||text.includes('活期')||text.includes('零钱通')){
+    addBot(`💰 **余额宝 vs 银行活期**\n\n| 对比 | 余额宝 | 银行活期 |\n|------|--------|----------|\n| 年化收益 | 约2-2.5% | 约0.3% |\n| 取款 | 几分钟到账 | 即时 |\n| 门槛 | 1分钱起 | 无 |\n| 风险 | 极低(货币基金) | 几乎无 |\n\n**结论：**\n日常零花钱放余额宝更划算，收益是活期的7-8倍，流动性也很好！大额长期不用的钱可以考虑银行定期。`,[{type:'suggestions',buttons:[{text:'什么是基金',label:'📚 基金入门'},{text:'设置存钱目标',label:'🎯 开始攒钱'}]}]);
+    return;
+  }
+
+  // === KNOWLEDGE: 50/30/20 ===
+  if(text.includes('50/30/20')||text.includes('5030')||text.includes('法则')||text.includes('分配')){
+    addBot(`⚖️ **50/30/20 法则**\n\n一个简单的生活费分配方法：\n\n📌 **50% = 必要支出**\n餐饮、交通、日用品、电话费…\n（不能省，但也不能超）\n\n📌 **30% = 想要支出**\n娱乐、奶茶、购物、电影…\n（让自己开心的钱，但要控制）\n\n📌 **20% = 强制储蓄**\n一到账就先存起来！\n（当这笔钱不存在）\n\n**举例：**月生活费2000元\n→ ¥1000必要 + ¥600娱乐 + ¥400储蓄\n\n坚持这个习惯，你会惊讶存钱速度有多快！`,[
+      {type:'actions',buttons:[{text:'帮我设置存钱目标',label:'🎯 开始攒钱'},{text:'本月花了多少',label:'📊 查看月报'}]}
+    ]);
+    return;
+  }
+
+  // === KNOWLEDGE: COMPOUND ===
+  if(text.includes('复利')||text.includes('时间')&&text.includes('理财')){
+    addBot(`🌱 **复利——世界第八大奇迹**\n\n**案例对比：**\n\n小A 22岁开始，每月存500元，年化5%\n→ 60岁时约 **76万元** 💰\n\n小B 30岁开始，每月存500元，年化5%\n→ 60岁时约 **41万元**\n\n**差距：35万！**\n只因为晚了8年开始。\n\n大学阶段，每月就算只投100元定投，坚持20年，年化5% = 约 **4.1万**！本金才2.4万，赚了1.7万。\n\n**越早开始，越轻松！**`,[
+      {type:'actions',buttons:[{text:'设置存钱目标',label:'🎯 开始攒钱'},{text:'什么是基金',label:'📚 基金入门'}]}
+    ]);
+    return;
+  }
+
+  // === KNOWLEDGE: EMERGENCY ===
+  if(text.includes('应急')||text.includes('储备金')||text.includes('保险')){
+    addBot(`🛡️ **应急储备金指南**\n\n**为什么要准备？**\n• 手机/电脑坏了要修\n• 突发疾病/意外\n• 临时需要回家\n• 被盗/丢失钱包\n\n**存多少合适？**\n**3-6个月生活费**\n\n举例：月花1500元 → 存 4500~9000元\n\n**放哪里？**\n余额宝或银行活期——随时可取！\n\n⚠️ 这是"保命钱"，绝对不能拿去投资！`,[
+      {type:'suggestions',buttons:[{text:'设置存钱目标',label:'🎯 开始攒钱'},{text:'本月花了多少',label:'📊 查看月报'}]}
+    ]);
+    return;
+  }
+
+  // === KNOWLEDGE: RISK ===
+  if(text.includes('风险')||text.includes('亏损')||text.includes('诈骗')||text.includes('P2P')){
+    addBot(`⚠️ **理财风险提示**\n\n记住这条铁律：\n**收益越高，风险越大！**\n\n**大学生要远离：**\n🚫 高收益P2P（暴雷血本无归）\n🚫 杠杆/期货（可能亏光+负债）\n🚫 加密货币（波动巨大）\n🚫 "稳赚不亏"的产品（100%是骗局）\n\n**适合大学生的方式：**\n✅ 货币基金（余额宝）：极低风险\n✅ 银行定期存款：低风险\n✅ 宽基指数基金定投：中等风险，长期持有\n\n**问自己：**如果亏了一半，我能承受吗？不能就别投！`,[
+      {type:'suggestions',buttons:[{text:'什么是基金',label:'📚 基金入门'},{text:'余额宝是什么',label:'💰 余额宝'}]}
+    ]);
+    return;
+  }
+
+  // === KNOWLEDGE: CREDIT CARD ===
+  if(text.includes('信用卡')){
+    addBot(`💳 **信用卡使用须知**\n\n**优点：**\n• 免息期最长50天\n• 积累信用记录\n• 各种优惠活动\n\n**⚠️ 必须做到的：**\n• **按时全额还款**！逾期利息年化18-24%\n• **不要最低还款**，利滚利很可怕\n• **量力而行**，别刷爆额度\n\n**⚠️ 绝对不要做的：**\n• 套现（违规违法）\n• 借钱投资\n• 拆东墙补西墙\n\n**对大学生建议：**\n没有稳定收入前，谨慎办卡。可以先用父母的卡附属卡学习。`,[
+      {type:'suggestions',buttons:[{text:'什么是基金',label:'📚 基金入门'},{text:'设置存钱目标',label:'🎯 开始攒钱'}]}
+    ]);
+    return;
+  }
+
+  // === FALLBACK ===
+  const fallbacks = [
+    '这个问题问得好！小招建议先从记账开始，告诉我"今天花了XX元"，我来帮你分析～',
+    '明白了～小招最擅长的是记账、存钱和分析消费！你可以直接说："记账XX元" 或 "我想存钱买XX"，试试？',
+    '小招听不太懂这个问题 😅 你可以试试说：\n• "今天吃饭28元"（记账）\n• "我想买耳机，存800"（存钱目标）\n• "本月花了多少"（查账）',
+  ];
+  setMascot('thinking',2000);
+  addBot(fallbacks[Math.floor(Math.random()*fallbacks.length)],[
+    {type:'suggestions',buttons:[{text:'今天吃饭28元',label:'💸 记账'},{text:'设置存钱目标',label:'🎯 攒钱'},{text:'本月花了多少',label:'📊 查账'}]}
+  ]);
+}
+
+// ============ INTENT PARSERS ============
+function isExpenseIntent(text){
+  const patterns = [/花了|消费|买|吃了|喝了|坐了|打车|网购|充值|花了|掉了|付了|用了|点外卖|外卖|奶茶|咖啡|午饭|晚饭|早饭|早餐|食堂|公交|地铁|电影|游戏|书|衣服|鞋子|话费|流量|房租|水电|理发/g, /花了(\d+)|花掉(\d+)|消费(\d+)|买了(\d+)/, /(\d+)[元块]?(的?)(.+?)(花了|买了|消费|支出)/, /(\d+)[元块](?!钱)|花了\s*(\d+)/, /今天.*?(\d+)\s*(元|块)/, /买.*?(\d+)\s*(元|块|钱)/, /.+?(花了|买了|消费|支出|用了)\s*(\d+)\s*(元|块|钱)/, /^\s*(\d+)\s*(元|块)\s*(?!.+)/, /奶茶|咖啡|外卖|打车|公交|电影|书|饭|零食|饮料|地铁|吃饭/g];
+  if(patterns[patterns.length-1].test(text)) return true;
+  for(let i=0;i<patterns.length-1;i++){if(patterns[i].test(text))return true}
+  return false;
+}
+
+function parseExpense(text){
+  const amtPatterns = [
+    /花了?\s*(\d+(?:\.\d{1,2})?)/i,/(\d+(?:\.\d{1,2})?)\s*元/,/消费?\s*(\d+(?:\.\d{1,2})?)/i,/买了?\s*(\d+(?:\.\d{1,2})?)/i,/(\d+(?:\.\d{1,2})?)\s*块(?!钱)/,/(\d+)\s*(?:元|块)\s*(?!.+)/,
+  ];
+  let amount = null;
+  for(const p of amtPatterns){
+    const m = text.match(p);
+    if(m){amount=parseFloat(m[1]);break}
+  }
+  if(!amount) return {success:false};
+
+  let category='other',note='消费';
+  const lower=text.toLowerCase();
+  if(/奶茶|咖啡|饮料|零食|吃饭|午饭|晚饭|早饭|早餐|外卖|食堂|餐饮|餐/.test(text)){category='food';note='餐饮'}
+  else if(/公交|地铁|打车|火车|飞机|交通/.test(text)){category='transport';note='交通'}
+  else if(/电影|游戏|唱歌|娱乐/.test(text)){category='entertainment';note='娱乐'}
+  else if(/书|课程|学费|文具|学习/.test(text)){category='study';note='学习'}
+  else if(/衣服|鞋子|网购|购物|商场/.test(text)){category='shopping';note='购物'}
+  else if(/红包|礼物/.test(text)){category='income';note='红包'}
+
+  return {success:true,record:{id:Date.now(),type:'expense',amount,category,note,date:new Date().toISOString()}};
+}
+
+function isIncomeIntent(text){return /收到|到账|发(了)?(工资|生活费|奖学金)|兼职|赚了|收入|转账|红包/.test(text)}
+
+function parseIncome(text){
+  const patterns = [
+    /(?:收到|到账|发(了)?|赚了|转账)\s*(\d+(?:\.\d+)?)\s*(?:元|块)?/i,/(\d+(?:\.\d+)?)\s*(?:元|块)\s*(?:的?)?(?:工资|生活费|奖学金|收入|兼职)/i,/(?:工资|生活费|奖学金)\s*(\d+)/,/(\d+)\s*(?:元|块)\s*(?!.+)/,
+  ];
+  let amount=null,note='收入';
+  if(/工资|薪资|薪水/.test(text)) note='工资';
+  else if(/生活费/.test(text)) note='生活费';
+  else if(/奖学金/.test(text)) note='奖学金';
+  else if(/兼职/.test(text)) note='兼职收入';
+  else if(/红包/.test(text)) note='红包';
+  for(const p of patterns){
+    const m=text.match(p);
+    if(m){amount=parseFloat(m[1]);break}
+  }
+  if(!amount) return{success:false};
+  return{success:true,record:{id:Date.now(),type:'income',amount,category:'income',note,date:new Date().toISOString()}};
+}
+
+function isGoalCreateIntent(text){return /想买|想存|想攒|想买个|存钱买|攒钱买|目标是|目标.*?(\d+)|预算.*?(\d+)|计划买|要买|准备买/.test(text)}
+
+function parseGoalCreate(text){
+  const amtMatch=text.match(/(?:预算|目标|存|买|花|要)\s*(\d+(?:\.\d+)?)\s*(?:元|块)?/i);
+  const amount=amtMatch?parseFloat(amtMatch[1]):null;
+  if(!amount||amount<10) return{success:false};
+  let name='存钱目标',emoji='🎯';
+  const nameMatch=text.match(/想买(.+?)(?:预算|目标|，|$)/i)||text.match(/想存(.+?)(?:预算|目标|，|$)/i)||text.match(/存钱买(.+?)(?:预算|，)/i)||text.match(/买(.+?)(?:预算|$)/i);
+  if(nameMatch) name=nameMatch[1].trim().replace(/[，。？！]/g,'');
+  if(/耳机|airpods/.test(text)) emoji='🎧';
+  else if(/手机/.test(text)) emoji='📱';
+  else if(/电脑|笔记本/.test(text)) emoji='💻';
+  else if(/相机/.test(text)) emoji='📷';
+  else if(/旅游|旅行|暑假|寒假/.test(text)) emoji='✈️';
+  else if(/鞋子|鞋/.test(text)) emoji='👟';
+  else if(/衣服|裙子|裤子/.test(text)) emoji='👕';
+  else if(/Switch|PS5|游戏机/.test(text)) emoji='🎮';
+  else if(/iPad|平板/.test(text)) emoji='📲';
+  else if(/演唱会|音乐节/.test(text)) emoji='🎤';
+  return{success:true,name,target:amount,emoji};
+}
+
+function isGoalDepositIntent(text){return /存(了)?(\d+)|往.*?存|给.*?存|转入.*?存/.test(text)}
+
+function parseGoalDeposit(text){
+  const amtMatch=text.match(/存(了)?(\d+)/)||text.match(/(\d+)\s*(?:元|块)?\s*(?:存)/);
+  const amount=amtMatch?parseFloat(amtMatch[1]||amtMatch[2]):null;
+  if(!amount) return{success:false};
+  const goalMatch=text.match(/到(.+?)(?:目标|存)/i)||text.match(/(?:给|往)(.+?)存/i)||text.match(/(.+?)(?:目标)/);
+  const goalName=goalMatch?goalMatch[1].trim():null;
+  return{success:true,amount,goalName};
+}
+
+function isGoalQueryIntent(text){return /目标|存钱.*?(怎|进展|进度|看看|查)|查.*?目标|我的.*?(存钱|目标|攒钱)|.*?(怎|怎样|多少).*?目标|.*?存钱/.test(text)}
+function isMonthSummaryIntent(text){return /本月|月报|这个月|本月.*?(花了|支出|花了多少|账单)|花了多少|查账|看.*?账单|账单/.test(text)}
+function isOverdraftIntent(text){return /超支|透支|花多了|钱不够|不够|没钱了|破产|超预算/.test(text)}
+function isFundIntent(text){return /什么是基金|基金.*?(是|怎么)|.*?(基金|股票|投资).*?(入门|新手|适合)|怎么投.*?基金|如何.*?基金/.test(text)}
+function isDCAIntent(text){return /定投|定期.*?投资|每月.*?投|每个月.*?买/.test(text)}
+
+// ============ DATA HELPERS ============
+function getMonthData(){
+  const now=new Date();
+  const month=state.records.filter(r=>{const d=new Date(r.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()});
+  const income=month.filter(r=>r.type==='income').reduce((s,r)=>s+r.amount,0);
+  const expense=month.filter(r=>r.type==='expense').reduce((s,r)=>s+r.amount,0);
+  return{income,expense};
+}
+function getCatTotals(){
+  const now=new Date();
+  const month=state.records.filter(r=>{const d=new Date(r.date);return r.type==='expense'&&d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()});
+  const totals={};
+  month.forEach(r=>{totals[r.category]=(totals[r.category]||0)+r.amount});
+  return totals;
+}
+function getWeekData(){
+  const days=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);
+    const label=`${d.getMonth()+1}/${d.getDate()}`;
+    const dayRec=state.records.filter(r=>{const rd=new Date(r.date);return rd.getDate()===d.getDate()&&rd.getMonth()===d.getMonth()});
+    days.push({label,expense:dayRec.filter(r=>r.type==='expense').reduce((s,r)=>s+r.amount,0),income:dayRec.filter(r=>r.type==='income').reduce((s,r)=>s+r.amount,0)});
+  }
+  return days;
+}
+
+// ============ QUIZ ============
+const QUESTIONS=[
+  {tag:'💡 基础',q:'以下哪种理财方式风险最低，适合零花钱管理？',opts:['买个股','货币基金（余额宝）','期货合约','比特币'],ans:1,explain:'货币基金流动性高、风险极低，年化收益约2-3%，非常适合大学生作为零花钱管理工具。'},
+  {tag:'📊 分配',q:'50/30/20法则中，"20%"代表什么？',opts:['娱乐消费','餐饮支出','强制储蓄','学习投资'],ans:2,explain:'50/30/20法则：50%必要开销，30%个人喜好，20%强制储蓄！先存后花。'},
+  {tag:'🌱 复利',q:'每月存100元，年化收益5%，坚持10年后约有多少钱？',opts:['12,000元','15,500元','约15,592元','约20,000元'],ans:2,explain:'复利效应！10年后本金+利息共约15,592元，比单纯存银行多50%！'},
+  {tag:'📈 基金',q:'对于理财新手大学生，以下哪种投资方式最推荐？',opts:['炒个股做短线','每月定投宽基指数基金','购买高收益P2P','全仓加密货币'],ans:1,explain:'宽基指数基金定投（如沪深300）分散风险，长期历史收益约8-10%，适合没有时间盯盘的大学生。'},
+  {tag:'⚠️ 风险',q:'"高收益、低风险、稳赚不亏"的投资产品，你的判断是？',opts:['难得的好机会，赶快投','这描述听起来可信','可能是诈骗，要警惕','找朋友一起投'],ans:2,explain:'金融铁律：收益和风险成正比！"稳赚不亏"是典型诈骗话术，务必远离！'},
+  {tag:'🛡️ 储备',q:'关于应急储备金，以下哪种说法正确？',opts:['有存款就行，不用专门准备','应急储备金应存3-6个月生活费','应急储备金要买股票增值','存1000元就够了'],ans:1,explain:'应急储备金应存3-6个月生活费，放货币基金或活期，随时可取。'},
+  {tag:'💳 信用',q:'使用信用卡消费，最重要的原则是什么？',opts:['尽量刷满额度','只用最低还款','按时全额还款','套现用于投资'],ans:2,explain:'信用卡要养成按时全额还款的习惯！最低还款年化利率高达18-24%。'},
+  {tag:'🎯 储蓄',q:'以下哪种消费行为最符合大学生理财原则？',opts:['每月生活费花完再说','买彩票期望暴富','每月先存20%再花剩余','借钱跟风买股票'],ans:2,explain:'"先存后花"是最核心的理财习惯——改变顺序，改变财富命运！'},
+  {tag:'🌍 通胀',q:'通货膨胀对储蓄的影响是什么？',opts:['储蓄购买力增加','储蓄购买力不变','储蓄购买力下降','与储蓄无关'],ans:2,explain:'通胀会侵蚀储蓄购买力。如果存款利率低于通胀率，钱实际上在"缩水"。'},
+  {tag:'📊 分散',q:'"分散投资"的主要目的是什么？',opts:['追求最高收益','降低单一资产的风险','减少手续费','方便管理'],ans:1,explain:'分散投资（不把鸡蛋放在同一个篮子里）的核心是降低风险。'},
+];
+
+function loadQuiz(){
+  state.quizScore=0;state.quizIndex=0;state.quizAnswered=false;
+  addBot('📚 来做道理财测验吧！共10题，答对一题得10分，准备好了吗？',[
+    {type:'actions',buttons:[{text:'开始测验',label:'🚀 开始',cls:''}]}
+  ]);
+  state.quizPending=true;
+}
+
+function showQuiz(){
+  const q=QUESTIONS[state.quizIndex];
+  const total=QUESTIONS.length;
+  const cardHTML=`<div class="quiz-card" id="quiz-card">
+    <div class="quiz-progress">
+      <div class="quiz-bar"><div class="quiz-bar-fill" style="width:${(state.quizIndex/total)*100}%"></div></div>
+      <div class="quiz-count">${state.quizIndex+1}/${total}</div>
+      <span class="quiz-score">🏆 ${state.quizScore}分</span>
+    </div>
+    <div class="quiz-tag">${q.tag}</div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((opt,i)=>`<button class="quiz-opt" onclick="answerQ(${i})">${String.fromCharCode(65+i)}. ${opt}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <button class="quiz-next" id="quiz-next-btn" onclick="nextQ()">下一题 →</button>
+  </div>`;
+  const area=document.getElementById('chat-area');
+  const wrap=document.createElement('div');
+  wrap.className='msg-wrap bot';
+  wrap.innerHTML=`<div class="msg-avatar">📖</div><div class="msg-bubble"><div class="msg-content">${cardHTML}</div></div>`;
+  area.appendChild(wrap);
+  scrollBottom();
+}
+
+function answerQ(idx){
+  if(state.quizAnswered) return;
+  state.quizAnswered=true;
+  const q=QUESTIONS[state.quizIndex];
+  const opts=document.querySelectorAll('.quiz-opt');
+  opts.forEach(o=>o.disabled=true);
+  const correct=idx===q.ans;
+  opts[idx].classList.add(correct?'correct':'wrong');
+  if(!correct) opts[q.ans].classList.add('correct');
+  if(correct) state.quizScore+=10;
+  const fb=document.getElementById('quiz-feedback');
+  fb.className=`quiz-feedback show ${correct?'correct':'wrong'}`;
+  fb.innerHTML=`${correct?'✅ 答对了！':'❌ 答错了，'} ${q.explain}`;
+  document.querySelector('.quiz-score').textContent=`🏆 ${state.quizScore}分`;
+  document.getElementById('quiz-next-btn').className='quiz-next show';
+}
+
+function nextQ(){
+  state.quizIndex++;
+  if(state.quizIndex>=QUESTIONS.length){
+    showQuizScore();
+  } else {
+    state.quizAnswered=false;
+    showQuiz();
+  }
+}
+
+function showQuizScore(){
+  const correct=state.quizScore/10;
+  const total=QUESTIONS.length;
+  let emoji='😊',title='继续加油！';
+  if(state.quizScore>=90){emoji='🏆';title='理财达人！'}
+  else if(state.quizScore>=70){emoji='🌟';title='理财能手！'}
+  else if(state.quizScore>=50){emoji='📈';title='理财学徒'}
+  const cardHTML=`<div style="text-align:center;padding:12px 0">
+    <div style="font-size:48px;margin-bottom:8px">${emoji}</div>
+    <div style="font-size:18px;font-weight:700;margin-bottom:4px">${title}</div>
+    <div style="color:var(--muted);font-size:13px;margin-bottom:12px">答对 ${correct}/${total} 题</div>
+    <div style="font-size:36px;font-weight:700;color:var(--primary);margin-bottom:16px">${state.quizScore}分</div>
+    <button class="action-btn" onclick="suggest('再来一次测验')" style="margin:0 auto">🔄 再来一次</button>
+  </div>`;
+  const area=document.getElementById('chat-area');
+  const wrap=document.createElement('div');
+  wrap.className='msg-wrap bot';
+  wrap.innerHTML=`<div class="msg-avatar">🎉</div><div class="msg-bubble"><div class="msg-content"><div class="card">${cardHTML}</div></div></div>`;
+  area.appendChild(wrap);
+  scrollBottom();
+}
+
+// ============ TIPS ============
+function showTips(){
+  addBot('💡 这里有一些实用理财小技巧：',[
+    {type:'card',html:`<div class="card">
+      <div class="tip-grid">
+        <button class="tip-card" onclick="suggest('什么是50/30/20法则')">
+          <div class="tip-icon">⚖️</div><div class="tip-title">50/30/20法则</div><div class="tip-desc">生活费科学分配的黄金法则</div>
+        </button>
+        <button class="tip-card" onclick="suggest('什么是复利')">
+          <div class="tip-icon">🌱</div><div class="tip-title">复利的力量</div><div class="tip-desc">越早理财收益越大</div>
+        </button>
+        <button class="tip-card" onclick="suggest('什么是基金')">
+          <div class="tip-icon">📈</div><div class="tip-title">基金入门</div><div class="tip-desc">大学生第一步理财神器</div>
+        </button>
+        <button class="tip-card" onclick="suggest('应急储备金是什么')">
+          <div class="tip-icon">🛡️</div><div class="tip-title">应急储备金</div><div class="tip-desc">为什么必须留应急资金</div>
+        </button>
+        <button class="tip-card" onclick="suggest('信用卡怎么用')">
+          <div class="tip-icon">💳</div><div class="tip-title">信用卡安全</div><div class="tip-desc">大学生用卡注意事项</div>
+        </button>
+        <button class="tip-card" onclick="suggest('什么是定投')">
+          <div class="tip-icon">📆</div><div class="tip-title">定投是什么</div><div class="tip-desc">懒人理财最佳策略</div>
+        </button>
+      </div>
+    </div>`},
+    {type:'suggestions',buttons:[{text:'继续记账',label:'💸 记账'},{text:'设置存钱目标',label:'🎯 攒钱'}]}
+  ]);
+}
+
+// ============ TOAST ============
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+// Intercept quiz trigger
+const _processMsg = processMessage;
+processMessage = function(text){
+  if(state.quizPending||text.includes('开始测验')||text.includes('开始答题')||text.includes('开始闯关')){
+    if(state.quizPending){state.quizPending=false;showQuiz();return;}
+  }
+  if(text.includes('再来一次测验')||text.includes('再做一次')){loadQuiz();return;}
+  _processMsg(text);
+};
+
+// Handle custom deposit
+window.customDepositPrompt = function(){
+  const amt=prompt('请输入存入金额（¥）：');
+  if(!amt||isNaN(amt)||parseFloat(amt)<=0){showToast('取消');return}
+  if(state.goals.length===0){addBot('还没有存钱目标，先创建一个吧！');return}
+  const g=state.goals[0];
+  g.current=Math.min(g.current+parseFloat(amt),g.target);
+  saveGoals();
+  const pct=Math.round(g.current/g.target*100);
+  showToast(`已存入 ¥${amt}`);
+  if(pct>=100){addBot(`🎉🎉 恭喜！目标"${g.name}"达成！`);}
+  else{addBot(`💰 已向「${g.name}」存入 **¥${amt}**，进度 ${pct}%`,[{type:'suggestions',buttons:[{text:'继续存',label:'💰 再存点'},{text:'本月花了多少',label:'📊 看月报'}]}]);}
+};
+</script>
+</body>
+</html>
