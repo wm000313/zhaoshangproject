@@ -2,326 +2,785 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>小招 · 你的投资理财搭子</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>招财喵喵 · 你的投资理财搭子</title>
 <style>
 :root{
-  --primary:#7C3AED;--primary-dark:#5B21B6;--primary-light:#EEF2FF;
-  --secondary:#14B8A6;--secondary-dark:#0D9488;--secondary-light:#DCFCE7;
-  --accent:#8B5CF6;--accent-light:#EDE9FE;
-  --coral:#F43F5E;--teal:#14B8A6;--green:#22C55E;--amber:#F59E0B;
-  --bg:#F5F3FF;--card:#FFFFFF;--text:#1E1B4B;--muted:#6366F1;
-  --border:#E9E5FF;--shadow:0 6px 24px rgba(124,58,237,0.1);
-  --shadow-hover:0 8px 32px rgba(124,58,237,0.15);
-  --radius:20px;--radius-sm:12px;--radius-lg:24px;
+  --red:#E53935;
+  --red-light:#FFF5F5;
+  --red-hover:#C62828;
+  --green:#95EC69;
+  --green-text:#1A8D1A;
+  --blue:#576B95;
+  --bg:#FFFFFF;
+  --bg-gray:#F5F5F5;
+  --header-bg:#F7F7F7;
+  --bubble-bot:#FFFFFF;
+  --bubble-user:#95EC69;
+  --text-main:#1A1A1A;
+  --text-sub:#666666;
+  --text-light:#999999;
+  --border-light:#E5E5E5;
+  --border-bot:#EAEAEA;
+  --shadow-card:0 1px 3px rgba(0,0,0,0.06);
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow:hidden}
-body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
 
-/* ===== ANIMATIONS ===== */
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:var(--bg-gray);color:var(--text-main)}
+
+body{display:flex;flex-direction:column;max-width:480px;margin:0 auto;background:var(--bg)}
+
+/* ===== Animations ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes slideInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
-@keyframes slideInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
-@keyframes scaleIn{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:0.8}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
-@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
-@keyframes pop{0%{transform:scale(0.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
-@keyframes heartBeat{0%,100%{transform:scale(1)}14%{transform:scale(1.15)}28%{transform:scale(1)}42%{transform:scale(1.15)}70%{transform:scale(1)}}
-@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
-@keyframes sparkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
-@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes dotBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
 
-/* ===== HEADER ===== */
+/* ===== Header ===== */
 .app-header{
-  background:linear-gradient(135deg,#6366F1 0%,#8B5CF6 30%,#A855F7 60%,#D946EF 100%);
-  background-size:200% 200%;
-  animation:gradientShift 8s ease infinite;
-  padding:16px 20px;display:flex;align-items:center;gap:14px;
-  flex-shrink:0;box-shadow:0 8px 32px rgba(99,102,241,0.35);
-  position:relative;overflow:hidden;
+  background:var(--header-bg);
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+  border-bottom:1px solid var(--border-light);
+  position:relative;
 }
-.app-header::before{
-  content:'';position:absolute;top:-60%;right:-25%;width:220px;height:220px;
-  background:rgba(255,255,255,0.1);border-radius:50%;
-  animation:float 6s ease-in-out infinite;
+.header-avatar{
+  width:42px;height:42px;
+  border-radius:50%;
+  background:var(--red-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;
+  flex-shrink:0;
+  border:2px solid var(--red);
+  animation:float 4s ease-in-out infinite;
 }
-.app-header::after{
-  content:'';position:absolute;bottom:-40%;left:-15%;width:180px;height:180px;
-  background:rgba(255,255,255,0.08);border-radius:50%;
-  animation:float 8s ease-in-out infinite reverse;
+.header-info{flex:1;min-width:0}
+.header-info h1{font-size:15px;font-weight:600;color:var(--text-main);line-height:1.3}
+.header-info p{font-size:12px;color:var(--text-sub);margin-top:2px}
+.header-menu{
+  position:relative;
 }
-.app-header .avatar-wrap{width:48px;height:48px;position:relative;flex-shrink:0;z-index:1}
-.app-header .avatar{width:48px;height:48px;background:rgba(255,255,255,0.2);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;backdrop-filter:blur(12px);border:2px solid rgba(255,255,255,0.35);animation:float 3s ease-in-out infinite;box-shadow:0 4px 16px rgba(0,0,0,0.15)}
-.app-header .avatar-status{position:absolute;bottom:-1px;right:-1px;width:14px;height:14px;background:#22C55E;border-radius:50%;border:3px solid #6366F1;animation:pulse 2s infinite}
-.app-header h1{color:white;font-size:17px;font-weight:700;line-height:1.3;position:relative;z-index:1}
-.app-header p{color:rgba(255,255,255,0.85);font-size:11px;position:relative;z-index:1}
-.header-streak{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.18);backdrop-filter:blur(12px);border-radius:24px;padding:6px 14px;color:white;font-size:12px;font-weight:600;margin-left:auto;white-space:nowrap;position:relative;z-index:1;border:1px solid rgba(255,255,255,0.2);transition:all .3s}
-.header-streak:hover{transform:scale(1.08);background:rgba(255,255,255,0.25)}
+.header-chevron{
+  width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-sub);
+  font-size:12px;
+  cursor:pointer;
+  transition:transform .2s;
+  background:none;border:none;border-radius:6px;
+  padding:0;
+}
+.header-chevron:hover{transform:rotate(180deg);background:var(--red-light);color:var(--red)}
+.dropdown-menu{
+  position:absolute;
+  top:100%;
+  right:0;
+  margin-top:4px;
+  background:var(--bg);
+  border:1px solid var(--border-light);
+  border-radius:8px;
+  box-shadow:var(--shadow-card);
+  padding:4px;
+  min-width:140px;
+  display:none;
+  z-index:100;
+}
+.dropdown-menu.show{
+  display:block;
+}
+.dropdown-item{
+  width:100%;
+  text-align:left;
+  padding:8px 12px;
+  border:none;
+  background:none;
+  border-radius:6px;
+  font-size:13px;
+  color:var(--text-main);
+  cursor:pointer;
+  transition:background .2s;
+}
+.dropdown-item:hover{
+  background:var(--red-light);
+  color:var(--red);
+}
 
-/* ===== CHAT AREA ===== */
-.chat-area{flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
-.chat-area::-webkit-scrollbar{width:4px}
-.chat-area::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
-.chat-area::-webkit-scrollbar-track{background:transparent}
+/* ===== Chat Area ===== */
+.chat-area{
+  flex:1;overflow-y:auto;
+  padding:16px 12px;
+  display:flex;flex-direction:column;gap:4px;
+  background:var(--bg-gray);
+  scroll-behavior:smooth;
+}
+.chat-area::-webkit-scrollbar{width:3px}
+.chat-area::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:2px}
 
-/* ===== MESSAGES ===== */
-.msg-wrap{display:flex;gap:12px;animation:fadeUp 0.35s cubic-bezier(0.34,1.56,0.64,1)}
-.msg-wrap.user{flex-direction:row-reverse;animation:slideInRight 0.35s ease}
-.msg-wrap.bot{animation:slideInLeft 0.35s ease}
-.msg-avatar{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;align-self:flex-end;position:relative;transition:transform .25s}
-.msg-wrap.bot .msg-avatar{background:linear-gradient(135deg,#8B5CF6,#A855F7);box-shadow:0 4px 14px rgba(139,92,246,0.4);animation:float 4s ease-in-out infinite}
-.msg-wrap.bot .msg-avatar:hover{transform:scale(1.15) rotate(-5deg)}
-.msg-wrap.user .msg-avatar{background:linear-gradient(135deg,#14B8A6,#2DD4BF);font-size:16px;box-shadow:0 4px 14px rgba(20,184,166,0.4)}
-.msg-bubble{flex:1;max-width:min(85%,540px)}
+/* ===== Messages ===== */
+.msg-wrap{display:flex;gap:8px;margin-bottom:4px;animation:fadeUp 0.25s ease}
+.msg-wrap.user{flex-direction:row-reverse}
+.msg-avatar{
+  width:36px;height:36px;
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  flex-shrink:0;
+  align-self:flex-end;
+  background:var(--red-light);
+  border:1px solid rgba(229,57,53,0.15);
+}
+.msg-wrap.user .msg-avatar{display:none}
+.msg-bubble{flex:1;max-width:min(78%,400px)}
 .msg-wrap.user .msg-bubble{text-align:right}
-.msg-content{background:white;border-radius:var(--radius);padding:14px 18px;font-size:14px;line-height:1.7;box-shadow:var(--shadow);text-align:left;display:inline-block;word-break:break-word;position:relative;transition:all .25s;border:1px solid rgba(139,92,246,0.08)}
-.msg-content:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
-.msg-wrap.user .msg-content{background:linear-gradient(135deg,#8B5CF6,#A855F7);color:white;box-shadow:0 6px 20px rgba(139,92,246,0.35);border-radius:var(--radius) var(--radius) 6px var(--radius);border:none}
-.msg-wrap.bot .msg-content{border-radius:var(--radius) var(--radius) var(--radius) 6px}
-.msg-content b,.msg-content strong{font-weight:700}
-.msg-content .tag{background:var(--primary-light);color:var(--primary);border-radius:10px;padding:4px 12px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:8px;animation:pop 0.4s ease}
-.msg-time{font-size:11px;color:var(--muted);margin-top:6px;padding:0 4px;opacity:0.8}
 
-/* ===== QUICK SUGGESTIONS ===== */
-.quick-suggestions{display:flex;flex-wrap:wrap;gap:10px;padding:6px 0 12px;max-width:540px;animation:fadeUp 0.4s ease}
-.suggestion-btn{background:white;border:1.5px solid #C4B5FD;color:#7C3AED;padding:9px 16px;border-radius:28px;font-size:12px;cursor:pointer;transition:all .25s;font-family:inherit;font-weight:600;white-space:nowrap;box-shadow:0 3px 12px rgba(124,58,237,0.1);position:relative;overflow:hidden}
-.suggestion-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);transition:left .4s}
-.suggestion-btn:hover{background:linear-gradient(135deg,#7C3AED,#8B5CF6);color:white;border-color:transparent;transform:scale(1.06) translateY(-2px);box-shadow:0 6px 20px rgba(124,58,237,0.3)}
-.suggestion-btn:hover::before{left:100%}
-.suggestion-btn:active{transform:scale(0.96)}
+.msg-content{
+  background:var(--bubble-bot);
+  border:1px solid var(--border-bot);
+  border-radius:4px 16px 16px 16px;
+  padding:10px 14px;
+  font-size:14px;
+  line-height:1.6;
+  text-align:left;
+  display:inline-block;
+  word-break:break-word;
+  color:var(--text-main);
+  box-shadow:var(--shadow-card);
+}
+.msg-wrap.user .msg-content{
+  background:var(--bubble-user);
+  border:none;
+  border-radius:16px 4px 16px 16px;
+  color:#1A1A1A;
+  box-shadow:none;
+}
+.msg-content b,.msg-content strong{font-weight:600}
+.msg-content a{color:var(--blue);text-decoration:none}
+.msg-content a:hover{text-decoration:underline}
 
-/* ===== INPUT AREA ===== */
-.input-area{background:rgba(255,255,255,0.95);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:14px 16px;display:flex;gap:12px;align-items:flex-end;flex-shrink:0;box-shadow:0 -6px 24px rgba(99,102,241,0.08)}
-.chat-input{flex:1;border:2px solid var(--border);border-radius:var(--radius);padding:12px 18px;font-size:14px;font-family:inherit;resize:none;outline:none;min-height:48px;max-height:120px;line-height:1.6;transition:all .25s;background:#FAFAFC}
-.chat-input:focus{border-color:var(--primary);background:white;box-shadow:0 0 0 5px rgba(124,58,237,0.12)}
-.chat-input::placeholder{color:#94A3B8}
-.send-btn{width:48px;height:48px;background:linear-gradient(135deg,#7C3AED,#8B5CF6);border:none;border-radius:var(--radius);color:white;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s;flex-shrink:0;box-shadow:0 6px 20px rgba(124,58,237,0.35);position:relative;overflow:hidden}
-.send-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.25) 50%,transparent 60%);transform:translateX(-100%);transition:transform .5s}
-.send-btn:hover{transform:scale(1.1) rotate(-3deg);box-shadow:0 8px 24px rgba(124,58,237,0.45)}
-.send-btn:hover::after{transform:translateX(100%)}
+/* User name label */
+.msg-user-label{
+  font-size:11px;
+  color:var(--text-light);
+  margin-bottom:2px;
+  text-align:right;
+  padding-right:4px;
+}
+.msg-wrap.bot .msg-user-label{display:none}
+
+/* ===== Suggestions ===== */
+.quick-suggestions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:8px 0 12px;
+  max-width:420px;
+  animation:fadeUp 0.3s ease;
+  margin-left:44px;
+}
+.suggestion-btn{
+  background:var(--bg);
+  border:1px solid var(--border-light);
+  color:var(--text-main);
+  padding:10px 18px;
+  border-radius:20px;
+  font-size:13px;
+  cursor:pointer;
+  transition:all .2s;
+  font-family:inherit;
+  white-space:nowrap;
+  box-shadow:0 1px 2px rgba(0,0,0,0.05);
+}
+.suggestion-btn:hover{
+  background:var(--red-light);
+  border-color:var(--red);
+  box-shadow:0 2px 4px rgba(229,57,53,0.15);
+  border-color:var(--red);
+  color:var(--red);
+}
+.suggestion-btn:active{transform:scale(0.97)}
+
+/* ===== Input Area ===== */
+.input-area{
+  background:var(--header-bg);
+  border-top:1px solid var(--border-light);
+  padding:10px 12px;
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-shrink:0;
+}
+.chat-input{
+  flex:1;
+  border:1px solid var(--border-light);
+  border-radius:6px;
+  padding:10px 14px;
+  font-size:14px;
+  font-family:inherit;
+  resize:none;
+  outline:none;
+  min-height:40px;
+  max-height:100px;
+  line-height:1.5;
+  background:var(--bg);
+  transition:border-color .2s;
+}
+.chat-input:focus{border-color:var(--red)}
+.chat-input::placeholder{color:var(--text-light)}
+.send-btn{
+  width:40px;height:40px;
+  background:var(--red);
+  border:none;
+  border-radius:6px;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all .2s;
+  flex-shrink:0;
+}
+.send-btn:hover{background:var(--red-hover);transform:scale(1.05)}
 .send-btn:active{transform:scale(0.95)}
+.send-btn:disabled{background:var(--border-light);cursor:not-allowed;transform:none}
 
-/* ===== TYPING ===== */
-.typing-wrap{display:flex;gap:12px;margin-bottom:6px;animation:fadeUp 0.3s ease}
-.typing-wrap .msg-avatar{background:linear-gradient(135deg,#8B5CF6,#A855F7);width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;align-self:flex-end;animation:float 3s ease-in-out infinite}
-.typing-dots{display:flex;align-items:center;gap:5px;padding:14px 18px;background:white;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(139,92,246,0.08)}
-.dot{width:8px;height:8px;background:linear-gradient(135deg,#7C3AED,#8B5CF6);border-radius:50%;animation:typingBounce 1.4s infinite ease-in-out;opacity:.6}
+/* ===== Typing ===== */
+.typing-wrap{display:flex;gap:8px;margin-bottom:4px;animation:fadeUp 0.2s ease}
+.typing-wrap .msg-avatar{background:var(--red-light);border:1px solid rgba(229,57,53,0.15)}
+.typing-dots{
+  display:flex;align-items:center;gap:4px;
+  padding:12px 16px;
+  background:var(--bubble-bot);
+  border:1px solid var(--border-bot);
+  border-radius:4px 16px 16px 16px;
+  box-shadow:var(--shadow-card);
+}
+.dot{width:7px;height:7px;background:var(--text-light);border-radius:50%;animation:dotBounce 1.2s infinite}
 .dot:nth-child(1){animation-delay:0s}
 .dot:nth-child(2){animation-delay:.15s}
 .dot:nth-child(3){animation-delay:.3s}
 
-/* ===== CARDS ===== */
-.card{background:white;border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow);margin-top:10px;text-align:left;transition:all .35s;position:relative;overflow:hidden;border:1px solid rgba(139,92,246,0.1)}
-.card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#6366F1,#8B5CF6,#A855F7);opacity:0.9}
-.card:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px)}
-.card-title{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--text)}
-.summary-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:6px}
-.sum-item{background:linear-gradient(135deg,#EEF2FF,#EDE9FE);border-radius:var(--radius);padding:14px 10px;text-align:center;transition:all .25s;position:relative;overflow:hidden}
-.sum-item:hover{transform:scale(1.05);box-shadow:0 4px 14px rgba(124,58,237,0.15)}
-.sum-item::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#6366F1,#8B5CF6);opacity:0.4}
-.sum-label{font-size:11px;color:var(--muted);margin-bottom:6px}
-.sum-val{font-size:22px;font-weight:700;animation:pop 0.5s ease}
-.sum-val.expense{color:var(--coral)}.sum-val.income{color:var(--green)}.sum-val.balance{color:var(--primary)}
-.sum-val.overdraft{color:var(--coral)}
+/* ===== Cards (clean white style) ===== */
+.card{
+  background:var(--bg);
+  border-radius:12px;
+  padding:16px;
+  box-shadow:var(--shadow-card);
+  margin-top:8px;
+  text-align:left;
+  border:1px solid var(--border-bot);
+}
+.card-title{
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:12px;
+  color:var(--text-main);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.card-title .red-line{
+  width:3px;height:14px;
+  background:var(--red);
+  border-radius:2px;
+}
 
-/* ===== RECORD LIST ===== */
-.record-list{display:flex;flex-direction:column;gap:6px}
-.record-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);transition:all .2s}
-.record-row:hover{padding-left:4px;background:rgba(229,57,53,0.02);border-radius:8px}
+/* Summary row */
+.summary-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:4px}
+.sum-item{
+  background:var(--bg-gray);
+  border-radius:8px;
+  padding:12px 8px;
+  text-align:center;
+}
+.sum-label{font-size:11px;color:var(--text-light);margin-bottom:4px}
+.sum-val{font-size:20px;font-weight:600}
+.sum-val.expense{color:var(--red)}
+.sum-val.income{color:var(--green-text)}
+.sum-val.balance{color:var(--text-main)}
+
+/* Record list */
+.record-list{display:flex;flex-direction:column;gap:4px}
+.record-row{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 0;
+  border-bottom:1px solid var(--border-light);
+}
 .record-row:last-child{border-bottom:none}
-.rec-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;transition:transform .2s}
-.record-row:hover .rec-icon{transform:scale(1.1) rotate(-5deg)}
+.rec-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
 .rec-info{flex:1;min-width:0}
-.rec-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rec-date{font-size:11px;color:var(--muted)}
-.rec-amt{font-size:14px;font-weight:700;flex-shrink:0;transition:transform .2s}
-.record-row:hover .rec-amt{transform:scale(1.05)}
-.rec-amt.exp{color:var(--coral)}.rec-amt.inc{color:var(--green)}
+.rec-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-date{font-size:11px;color:var(--text-light)}
+.rec-amt{font-size:14px;font-weight:600;flex-shrink:0}
+.rec-amt.exp{color:var(--red)}.rec-amt.inc{color:var(--green-text)}
 
-/* ===== CATEGORY BARS ===== */
-.cat-bars{display:flex;flex-direction:column;gap:10px}
-.cat-item{display:flex;align-items:center;gap:8px;transition:all .2s;padding:2px 4px;border-radius:8px}
-.cat-item:hover{background:rgba(229,57,53,0.03)}
-.cat-icon{font-size:15px;width:20px;text-align:center;flex-shrink:0;transition:transform .2s}
-.cat-item:hover .cat-icon{transform:scale(1.2)}
-.cat-name{font-size:12px;color:var(--text);min-width:40px;flex-shrink:0}
-.cat-bar-bg{flex:1;background:#FFF0F0;border-radius:100px;height:8px;overflow:hidden;position:relative}
-.cat-bar-fill{border-radius:100px;height:100%;transition:width 1s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden}
-.cat-bar-fill::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:shimmer 2s infinite}
-.cat-pct{font-size:12px;color:var(--muted);min-width:35px;text-align:right;font-weight:600}
+/* Category bars */
+.cat-bars{display:flex;flex-direction:column;gap:8px}
+.cat-item{display:flex;align-items:center;gap:8px}
+.cat-icon{font-size:14px;width:18px;text-align:center;flex-shrink:0}
+.cat-name{font-size:12px;color:var(--text-sub);min-width:36px;flex-shrink:0}
+.cat-bar-bg{flex:1;background:var(--bg-gray);border-radius:100px;height:6px;overflow:hidden}
+.cat-bar-fill{border-radius:100px;height:100%;transition:width 0.8s ease}
+.cat-pct{font-size:11px;color:var(--text-light);min-width:32px;text-align:right}
 
-/* ===== BAR CHART ===== */
-.bar-chart{display:flex;align-items:flex-end;gap:5px;height:80px;margin-bottom:4px}
-.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end;transition:transform .2s}
-.bar-col:hover{transform:scaleY(1.05)}
-.bar-stk{width:100%;border-radius:4px 4px 0 0;min-height:3px;transition:height 1s cubic-bezier(0.34,1.56,0.64,1);position:relative}
-.bar-exp{background:linear-gradient(180deg,#FF8A80,#E53935)}
-.bar-inc{background:linear-gradient(180deg,#81C784,#43A047)}
-.bar-lbl{font-size:10px;color:var(--muted);margin-top:2px;font-weight:500}
+/* Bar chart */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:70px;margin-bottom:4px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;justify-content:flex-end}
+.bar-stk{width:100%;border-radius:3px 3px 0 0;min-height:2px;transition:height 0.8s ease}
+.bar-exp{background:var(--red)}
+.bar-inc{background:var(--green-text)}
+.bar-lbl{font-size:10px;color:var(--text-light);margin-top:2px}
 
-/* ===== GOAL CARD ===== */
-.goal-card{background:white;border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow);margin-top:12px;text-align:left;overflow:hidden;position:relative;transition:all .35s;border:1px solid rgba(139,92,246,0.12)}
-.goal-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-4px)}
-.gcard-top{position:absolute;top:0;left:0;right:0;height:4px}
-.gcard-top.pp{background:linear-gradient(90deg,#6366F1,#8B5CF6)}.gcard-top.co{background:linear-gradient(90deg,#8B5CF6,#A855F7)}
-.gcard-top.te{background:linear-gradient(90deg,#14B8A6,#2DD4BF)}.gcard-top.go{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
-.gcard-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;padding-top:6px}
-.gcard-name{font-size:15px;font-weight:700;color:var(--text)}
-.gcard-emoji{font-size:28px;animation:float 3s ease-in-out infinite}
-.gcard-amounts{display:flex;align-items:baseline;gap:8px;margin-bottom:16px}
-.gcard-cur{font-size:28px;font-weight:700;color:var(--primary);animation:pop 0.5s ease}
-.gcard-total{font-size:14px;color:var(--muted)}
-.prog-bg{background:#EEF2FF;border-radius:12px;height:12px;overflow:hidden;position:relative}
-.prog-fill{border-radius:12px;height:100%;transition:width 1.3s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden}
-.prog-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:shimmer 2s infinite}
-.pp .prog-fill{background:linear-gradient(90deg,#6366F1,#8B5CF6)}
-.co .prog-fill{background:linear-gradient(90deg,#8B5CF6,#A855F7)}
-.te .prog-fill{background:linear-gradient(90deg,#14B8A6,#2DD4BF)}
-.go .prog-fill{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
-.gcard-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:10px}
-.gcard-pct{font-weight:700;color:var(--primary);font-size:14px}
-.gcard-remaining{background:#F5F3FF;color:#6366F1;border-radius:8px;padding:4px 10px;font-weight:600}
-.gcard-btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.dep-btn{background:linear-gradient(135deg,#EEF2FF,#EDE9FE);color:var(--primary);border:none;border-radius:12px;padding:10px 16px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:600;transition:all .25s;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(124,58,237,0.08)}
-.dep-btn:hover{background:linear-gradient(135deg,#7C3AED,#8B5CF6);color:white;transform:scale(1.08);box-shadow:0 6px 20px rgba(124,58,237,0.3)}
+/* ===== Goal Card (clean) ===== */
+.goal-card{
+  background:var(--bg);
+  border-radius:12px;
+  padding:16px;
+  box-shadow:var(--shadow-card);
+  margin-top:8px;
+  text-align:left;
+  border:1px solid var(--border-bot);
+  position:relative;
+}
+.goal-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--red);border-radius:12px 12px 0 0;
+}
+.gcard-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;padding-top:4px}
+.gcard-name{font-size:14px;font-weight:600;color:var(--text-main)}
+.gcard-emoji{font-size:24px}
+.gcard-amounts{display:flex;align-items:baseline;gap:6px;margin-bottom:12px}
+.gcard-cur{font-size:24px;font-weight:700;color:var(--red)}
+.gcard-total{font-size:13px;color:var(--text-light)}
+.prog-bg{background:var(--bg-gray);border-radius:8px;height:8px;overflow:hidden}
+.prog-fill{border-radius:8px;height:100%;transition:width 1s ease;background:var(--red)}
+.gcard-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--text-sub);margin-top:8px}
+.gcard-pct{font-weight:600;color:var(--red)}
+.gcard-remaining{background:var(--red-light);color:var(--red);border-radius:6px;padding:2px 8px;font-size:11px}
+.gcard-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.dep-btn{
+  background:var(--bg-gray);color:var(--text-main);
+  border:none;border-radius:8px;
+  padding:8px 14px;font-size:12px;
+  cursor:pointer;font-family:inherit;
+  font-weight:500;transition:all .2s;
+}
+.dep-btn:hover{background:var(--red-light);color:var(--red)}
 .dep-btn:active{transform:scale(0.96)}
-.dep-btn.custom{border:1.5px solid var(--primary);background:white;color:var(--primary)}
-.dep-btn.custom:hover{background:var(--primary-light)}
 
-/* ===== ACTION BUTTONS ===== */
-.action-btns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
-.action-btn{background:linear-gradient(135deg,#7C3AED,#8B5CF6);color:white;border:none;border-radius:28px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .25s;display:flex;align-items:center;gap:6px;position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(124,58,237,0.25)}
-.action-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transform:translateX(-100%);transition:transform .5s}
-.action-btn:hover{transform:scale(1.08) translateY(-2px);box-shadow:0 6px 20px rgba(124,58,237,0.35)}
-.action-btn:hover::before{transform:translateX(100%)}
+/* ===== Action Buttons ===== */
+.action-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.action-btn{
+  background:var(--red);color:white;
+  border:none;border-radius:6px;
+  padding:8px 16px;font-size:13px;
+  font-weight:500;cursor:pointer;
+  font-family:inherit;transition:all .2s;
+}
+.action-btn:hover{background:var(--red-hover);transform:translateY(-1px)}
 .action-btn:active{transform:scale(0.96)}
-.action-btn.green{background:linear-gradient(135deg,#22C55E,#4ADE80);box-shadow:0 4px 14px rgba(34,197,94,0.25)}.action-btn.coral{background:linear-gradient(135deg,#F43F5E,#F97316);box-shadow:0 4px 14px rgba(244,63,94,0.25)}.action-btn.teal{background:linear-gradient(135deg,#14B8A6,#2DD4BF);box-shadow:0 4px 14px rgba(20,184,166,0.25)}
+.action-btn.blue{background:var(--blue)}
+.action-btn.green{background:var(--green-text);color:white}
 
-/* ===== QUIZ ===== */
-.quiz-card{background:white;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-top:8px;text-align:left;border:1px solid rgba(229,57,53,0.06)}
-.quiz-progress{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.quiz-bar{flex:1;height:6px;background:#FFF0F0;border-radius:100px;overflow:hidden}
-.quiz-bar-fill{border-radius:100px;height:100%;background:linear-gradient(90deg,#E53935,#FF6B6B);transition:width .5s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden}
-.quiz-bar-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);animation:shimmer 2s infinite}
-.quiz-count{font-size:11px;color:var(--muted);white-space:nowrap;font-weight:500}
-.quiz-tag{display:inline-block;background:var(--primary-light);color:var(--primary);border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700;margin-bottom:10px;animation:pop 0.3s ease}
-.quiz-question{font-size:14px;font-weight:600;line-height:1.5;margin-bottom:14px}
-.quiz-opts{display:flex;flex-direction:column;gap:8px}
-.quiz-opt{padding:12px 16px;border:2px solid var(--border);border-radius:var(--radius-sm);font-size:13px;cursor:pointer;transition:all .2s;font-family:inherit;background:white;text-align:left;font-weight:500;position:relative;overflow:hidden}
-.quiz-opt:hover:not(:disabled){border-color:var(--primary);background:var(--primary-light);transform:translateX(4px)}
-.quiz-opt.correct{border-color:var(--green);background:#E8F5E9;color:#1B5E20;animation:pop 0.3s ease}
-.quiz-opt.wrong{border-color:var(--coral);background:#FFEBEE;color:#B71C1C}
-.quiz-opt:disabled{cursor:default;opacity:0.9}
-.quiz-feedback{margin-top:12px;padding:12px 16px;border-radius:var(--radius-sm);font-size:13px;line-height:1.6;display:none;animation:fadeUp 0.3s ease}
+/* ===== Quiz ===== */
+.quiz-card{background:var(--bg);border-radius:12px;padding:16px;margin-top:6px;text-align:left;border:1px solid var(--border-bot)}
+.quiz-progress{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.quiz-bar{flex:1;height:5px;background:var(--bg-gray);border-radius:100px;overflow:hidden}
+.quiz-bar-fill{border-radius:100px;height:100%;background:var(--red);transition:width .4s ease}
+.quiz-count{font-size:11px;color:var(--text-light);white-space:nowrap}
+.quiz-score{background:var(--red);color:white;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600;margin-left:6px}
+.quiz-tag{display:inline-block;background:var(--red-light);color:var(--red);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600;margin-bottom:8px}
+.quiz-question{font-size:14px;font-weight:600;line-height:1.5;margin-bottom:12px}
+.quiz-opts{display:flex;flex-direction:column;gap:6px}
+.quiz-opt{
+  padding:10px 14px;border:1px solid var(--border-light);
+  border-radius:8px;font-size:13px;cursor:pointer;
+  transition:all .2s;font-family:inherit;
+  background:var(--bg);text-align:left;
+}
+.quiz-opt:hover:not(:disabled){border-color:var(--red);background:var(--red-light)}
+.quiz-opt.correct{border-color:var(--green-text);background:#F0FFF0;color:var(--green-text)}
+.quiz-opt.wrong{border-color:var(--red);background:var(--red-light);color:var(--red)}
+.quiz-opt:disabled{cursor:default}
+.quiz-feedback{margin-top:10px;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.5;display:none;animation:fadeUp 0.3s ease}
 .quiz-feedback.show{display:block}
-.quiz-feedback.correct{background:#E8F5E9;color:#1B5E20;border-left:3px solid var(--green)}
-.quiz-feedback.wrong{background:#FFEBEE;color:#B71C1C;border-left:3px solid var(--coral)}
-.quiz-next{display:none;margin-top:12px;width:100%;padding:12px;background:linear-gradient(135deg,#E53935,#FF6B6B);color:white;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;box-shadow:0 4px 14px rgba(229,57,53,0.25)}
+.quiz-feedback.correct{background:#F0FFF0;color:var(--green-text);border:1px solid var(--green-text)}
+.quiz-feedback.wrong{background:var(--red-light);color:var(--red);border:1px solid var(--red)}
+.quiz-next{display:none;margin-top:10px;width:100%;padding:10px;background:var(--red);color:white;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
 .quiz-next.show{display:block}
-.quiz-next:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(229,57,53,0.35)}
-.quiz-score{background:linear-gradient(135deg,#FFA726,#FF6B6B);color:white;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;margin-left:8px;animation:pop 0.3s ease}
+.quiz-next:hover{background:var(--red-hover)}
 
-/* ===== TIPS ===== */
-.tip-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tip-card{background:linear-gradient(135deg,#FFF8F8,#FFEBEE);border-radius:var(--radius-sm);padding:14px;text-align:left;cursor:pointer;transition:all .25s;border:2px solid transparent;font-family:inherit;position:relative;overflow:hidden}
-.tip-card:hover{border-color:var(--primary);transform:translateY(-3px) scale(1.02);box-shadow:0 6px 20px rgba(229,57,53,0.12)}
-.tip-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,#E53935,#FF6B6B);opacity:0;transition:opacity .2s}
-.tip-card:hover::before{opacity:1}
-.tip-icon{font-size:24px;margin-bottom:8px;display:block;animation:float 3s ease-in-out infinite}
-.tip-title{font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text)}
-.tip-desc{font-size:11px;color:var(--muted);line-height:1.4}
+/* ===== Bill Dashboard (Modern Style) ===== */
+.bill-dashboard {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  margin-top: 8px;
+  border: 1px solid var(--border-bot);
+}
+.bill-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.bill-icon { font-size: 20px; }
+.bill-title { font-size: 15px; font-weight: 600; color: var(--text-main); flex: 1; }
+.bill-month { font-size: 11px; color: var(--text-light); }
 
-/* ===== INTRO ===== */
-.intro-card{background:white;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden;border:1px solid rgba(229,57,53,0.06)}
-.intro-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#E53935,#FF6B6B,#FF8A80)}
-.intro-mascot{font-size:64px;margin-bottom:16px;animation:float 3s ease-in-out infinite;display:inline-block}
-.intro-title{font-size:20px;font-weight:700;margin-bottom:10px;color:var(--text);animation:fadeUp 0.5s ease}
-.intro-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px;animation:fadeUp 0.5s ease 0.1s both}
-.intro-features{display:flex;flex-direction:column;gap:10px;text-align:left}
-.intro-feat{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text);padding:10px 12px;border-radius:10px;transition:all .2s;background:rgba(255,248,248,0.5)}
-.intro-feat:hover{background:rgba(229,57,53,0.06);transform:translateX(4px)}
-.intro-feat-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;transition:transform .2s}
-.intro-feat:hover .intro-feat-icon{transform:scale(1.15) rotate(-5deg)}
+.bill-summary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.bill-summary-card {
+  background: var(--bg-gray);
+  border-radius: 8px;
+  padding: 10px 4px;
+  text-align: center;
+}
+.bill-summary-label { font-size: 11px; color: var(--text-light); margin-bottom: 4px; }
+.bill-summary-value { font-size: 15px; font-weight: 700; }
+.bill-summary-value.expense { color: var(--red); }
+.bill-summary-value.income { color: var(--green-text); }
+.bill-summary-value.balance { color: var(--text-main); }
 
-/* ===== WELCOME OVERLAY ===== */
-.welcome-overlay{position:fixed;inset:0;background:linear-gradient(135deg,#EEF2FF 0%,#EDE9FE 50%,#F5F3FF 100%);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center;animation:fadeIn 0.5s ease}
-.welcome-overlay.hidden{opacity:0;pointer-events:none;transition:opacity 0.5s ease}
-.welcome-mascot{font-size:110px;margin-bottom:22px;animation:float 3s ease-in-out infinite;display:inline-block;filter:drop-shadow(0 12px 24px rgba(124,58,237,0.25))}
-.welcome-bubble{background:white;border-radius:28px;padding:22px 30px;box-shadow:0 8px 32px rgba(124,58,237,0.12);margin-bottom:26px;max-width:340px;position:relative;animation:fadeUp 0.5s ease 0.2s both;border:1px solid rgba(139,92,246,0.1)}
-.welcome-bubble::after{content:'';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);width:24px;height:24px;background:white;clip-path:polygon(0 0,100% 0,50% 100%);box-shadow:0 6px 24px rgba(124,58,237,0.1)}
-.welcome-title{font-size:20px;font-weight:700;margin-bottom:10px;color:var(--text)}
-.welcome-title .highlight{color:var(--primary)}
-.welcome-subtitle{font-size:14px;color:var(--muted);line-height:1.7}
-.welcome-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px;animation:fadeUp 0.5s ease 0.3s both}
-.welcome-tag{display:flex;align-items:center;gap:8px;background:white;padding:10px 16px;border-radius:28px;font-size:12px;color:var(--text);box-shadow:0 3px 12px rgba(124,58,237,0.08);transition:all .25s;border:1px solid rgba(139,92,246,0.1)}
-.welcome-tag:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(124,58,237,0.15);border-color:var(--primary-light)}
-.welcome-tag-icon{font-size:18px}
-.welcome-start-btn{background:linear-gradient(135deg,#7C3AED,#8B5CF6);color:white;border:none;border-radius:32px;padding:16px 44px;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .35s;box-shadow:0 8px 32px rgba(124,58,237,0.4);position:relative;overflow:hidden;animation:pop 0.5s ease 0.4s both}
-.welcome-start-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transform:translateX(-100%);transition:transform .6s}
-.welcome-start-btn:hover{transform:scale(1.08);box-shadow:0 10px 40px rgba(124,58,237,0.5)}
-.welcome-start-btn:hover::after{transform:translateX(100%)}
+.bill-chart-section {
+  margin-bottom: 16px;
+}
+.bill-chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bill-chart-title .red-line {
+  width: 3px; height: 12px;
+  background: var(--red);
+  border-radius: 2px;
+}
+
+.bill-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bill-category-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bill-category-icon {
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+.bill-category-info { flex: 1; }
+.bill-category-name { font-size: 12px; color: var(--text-sub); margin-bottom: 4px; }
+.bill-category-bar {
+  height: 6px;
+  background: var(--bg-gray);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bill-category-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s ease;
+}
+.bill-category-amount {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  min-width: 50px;
+  text-align: right;
+}
+
+.bill-bottom-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.bill-bottom-btn {
+  flex: 1;
+  background: var(--red-light);
+  color: var(--red);
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.bill-bottom-btn:hover { background: var(--red); color: white; }
+.bill-bottom-btn.green { color: var(--green-text); background: #F0FFF0; }
+.bill-bottom-btn.green:hover { background: var(--green-text); color: white; }
+
+/* ===== Goals Dashboard (Modern Style) ===== */
+.goals-dashboard {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  margin-top: 8px;
+  border: 1px solid var(--border-bot);
+}
+.goals-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.goals-icon { font-size: 20px; }
+.goals-title { font-size: 15px; font-weight: 600; flex: 1; }
+.goals-count { font-size: 11px; color: var(--text-light); }
+
+.goals-summary {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.goals-summary-item {
+  flex: 1;
+  background: var(--bg-gray);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+.goals-summary-label { font-size: 11px; color: var(--text-light); margin-bottom: 4px; }
+.goals-summary-value { font-size: 16px; font-weight: 700; color: var(--red); }
+
+.goal-item {
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.goal-item:last-of-type { margin-bottom: 16px; }
+.goal-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.goal-name { font-size: 13px; font-weight: 600; }
+.goal-emoji { font-size: 18px; }
+
+.goal-amount-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.goal-current { font-size: 18px; font-weight: 700; color: var(--red); }
+.goal-divider { font-size: 12px; color: var(--text-light); }
+.goal-target { font-size: 12px; color: var(--text-light); }
+
+.goal-progress-bar {
+  height: 8px;
+  background: var(--bg-gray);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.goal-progress-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 4px;
+  transition: width 1s ease;
+}
+.goal-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+.goal-pct { font-weight: 600; color: var(--red); }
+.goal-remaining { color: var(--text-sub); }
+
+.goal-deposit-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.goal-deposit-btn {
+  background: var(--bg-gray);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.goal-deposit-btn:hover { background: var(--red-light); color: var(--red); }
+.goal-deposit-btn.custom { background: var(--red-light); color: var(--red); }
+
+.goals-bottom-btns {
+  display: flex;
+  gap: 8px;
+}
+.goals-bottom-btn {
+  flex: 1;
+  background: var(--red-light);
+  color: var(--red);
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.goals-bottom-btn:hover { background: var(--red); color: white; }
+.goals-bottom-btn.blue { color: var(--blue); background: #F0F4FF; }
+.goals-bottom-btn.blue:hover { background: var(--blue); color: white; }
+
+/* ===== Tips ===== */
+.tip-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tip-card{
+  background:var(--bg);border:1px solid var(--border-light);
+  border-radius:10px;padding:12px;text-align:left;
+  cursor:pointer;transition:all .2s;font-family:inherit;
+}
+.tip-card:hover{border-color:var(--red);background:var(--red-light);transform:translateY(-2px)}
+.tip-icon{font-size:20px;margin-bottom:6px;display:block}
+.tip-title{font-size:12px;font-weight:600;margin-bottom:3px;color:var(--text-main)}
+.tip-desc{font-size:11px;color:var(--text-sub);line-height:1.4}
+
+/* ===== Intro Card ===== */
+.intro-card{
+  background:var(--bg);
+  border-radius:12px;padding:20px;
+  text-align:center;
+  border:1px solid var(--border-bot);
+}
+.intro-mascot{font-size:56px;margin-bottom:12px;display:inline-block;animation:float 3s ease-in-out infinite}
+.intro-title{font-size:18px;font-weight:600;margin-bottom:8px;color:var(--text-main)}
+.intro-desc{font-size:13px;color:var(--text-sub);line-height:1.6;margin-bottom:16px}
+.intro-features{display:flex;flex-direction:column;gap:8px;text-align:left}
+.intro-feat{display:flex;align-items:center;gap:10px;font-size:13px;padding:8px 10px;border-radius:8px;background:var(--bg-gray);transition:all .2s}
+.intro-feat:hover{background:var(--red-light)}
+.intro-feat-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;background:var(--red-light)}
+
+/* ===== Welcome Overlay ===== */
+.welcome-overlay{
+  position:fixed;inset:0;
+  background:var(--bg);z-index:1000;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;
+  padding:60px 20px 40px;text-align:center;
+  animation:fadeIn 0.4s ease;
+}
+.welcome-overlay.hidden{opacity:0;pointer-events:none;transition:opacity 0.4s ease}
+.welcome-mascot{font-size:100px;margin-bottom:20px;animation:float 3s ease-in-out infinite;display:inline-block}
+.welcome-bubble{
+  background:var(--bg);
+  border:1px solid var(--border-light);
+  border-radius:20px;padding:20px 24px;
+  margin-bottom:24px;max-width:340px;
+  position:relative;
+  box-shadow:var(--shadow-card);
+}
+.welcome-bubble::after{
+  content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
+  width:0;height:0;
+  border-left:10px solid transparent;
+  border-right:10px solid transparent;
+  border-top:12px solid var(--bg);
+}
+.welcome-title{font-size:20px;font-weight:600;margin-bottom:10px;color:var(--text-main)}
+.welcome-title .highlight{color:var(--red)}
+.welcome-subtitle{font-size:14px;color:var(--text-sub);line-height:1.7}
+.welcome-tags{display:flex;flex-direction:column;gap:10px;justify-content:center;margin-bottom:24px;width:100%;max-width:340px;animation:fadeUp 0.4s ease 0.2s both}
+.welcome-tag{
+  display:flex;align-items:center;gap:10px;
+  background:var(--bg);padding:12px 16px;
+  border-radius:12px;font-size:14px;color:var(--text-main);
+  border:1px solid var(--border-light);
+  width:100%;
+  justify-content:flex-start;
+}
+.welcome-start-btn{
+  background:var(--red);color:white;
+  border:none;border-radius:24px;
+  padding:14px 40px;font-size:15px;
+  font-weight:600;cursor:pointer;
+  font-family:inherit;transition:all .2s;
+}
+.welcome-start-btn:hover{background:var(--red-hover);transform:scale(1.04)}
 .welcome-start-btn:active{transform:scale(0.97)}
-.welcome-float{position:absolute;font-size:28px;opacity:0.12;animation:float 5s ease-in-out infinite}
-.welcome-float:nth-child(1){top:10%;left:10%;animation-delay:0s}
-.welcome-float:nth-child(2){top:20%;right:15%;animation-delay:1s}
-.welcome-float:nth-child(3){bottom:20%;left:15%;animation-delay:2s}
-.welcome-float:nth-child(4){bottom:15%;right:10%;animation-delay:3s}
 
-/* ===== TOAST ===== */
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:white;padding:10px 22px;border-radius:100px;font-size:13px;opacity:0;transition:all .35s cubic-bezier(0.34,1.56,0.64,1);z-index:200;pointer-events:none;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,0.15)}
+/* ===== Toast ===== */
+.toast{
+  position:fixed;bottom:80px;left:50%;
+  transform:translateX(-50%) translateY(10px);
+  background:rgba(0,0,0,0.75);color:white;
+  padding:8px 18px;border-radius:20px;
+  font-size:13px;opacity:0;
+  transition:all .3s ease;z-index:200;
+  pointer-events:none;white-space:nowrap;
+}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.shake{animation:shake .3s ease}
 
-/* ===== FLOATING DECORATION ===== */
-.float-deco{position:fixed;pointer-events:none;z-index:0;opacity:0.03;font-size:80px;animation:float 8s ease-in-out infinite}
-.float-deco:nth-child(1){top:10%;right:5%;animation-delay:0s}
-.float-deco:nth-child(2){bottom:20%;left:3%;animation-delay:3s}
-
-/* ===== MASCOT EXPRESSION ===== */
-.mascot-expression{display:inline-block;transition:all .3s}
-.mascot-expression.analyzing{animation:float 2s ease-in-out infinite}
-.mascot-expression.thinking{animation:wiggle 2s ease-in-out infinite}
-.mascot-expression.celebrate{animation:heartBeat 1.5s ease-in-out}
-.mascot-expression.excited{animation:bounce 0.6s ease infinite}
-
-/* ===== SCROLL TO BOTTOM BUTTON ===== */
-.scroll-btn{position:fixed;bottom:80px;right:16px;width:36px;height:36px;background:white;border:none;border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,0.15);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;opacity:0;transform:translateY(10px);transition:all .3s;font-size:14px;color:var(--primary)}
+/* ===== Scroll Button ===== */
+.scroll-btn{
+  position:fixed;bottom:72px;right:12px;
+  width:32px;height:32px;
+  background:var(--bg);border:1px solid var(--border-light);
+  border-radius:50%;display:flex;
+  align-items:center;justify-content:center;
+  cursor:pointer;z-index:50;opacity:0;
+  transform:translateY(8px);transition:all .25s;
+  font-size:12px;color:var(--text-sub);
+  box-shadow:var(--shadow-card);
+}
 .scroll-btn.show{opacity:1;transform:translateY(0)}
-.scroll-btn:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(229,57,53,0.2)}
+.scroll-btn:hover{border-color:var(--red);color:var(--red)}
+
+/* ===== Red accent text ===== */
+.text-red{color:var(--red)}
+.bg-red-light{background:var(--red-light)}
+
+/* ===== Responsive ===== */
+@media (min-width: 481px){
+  body{border-left:1px solid var(--border-light);border-right:1px solid var(--border-light)}
+}
+@media (max-width: 360px){
+  .msg-bubble{max-width:85%}
+  .card{padding:12px}
+  .goal-card{padding:12px}
+}
 </style>
 </head>
 <body>
 
-<!-- Floating decorations -->
-<div class="float-deco">💰</div>
-<div class="float-deco">✨</div>
-
 <!-- Welcome Overlay -->
 <div class="welcome-overlay" id="welcome-overlay">
-  <div class="welcome-float">💰</div>
-  <div class="welcome-float">✨</div>
-  <div class="welcome-float">📈</div>
-  <div class="welcome-float">🎯</div>
-
   <div class="welcome-mascot" id="welcome-mascot">🐱</div>
 
   <div class="welcome-bubble">
-    <div class="welcome-title">嗨！我是你的<span class="highlight">小招</span>～</div>
-    <div class="welcome-subtitle">你的<span class="highlight">投资理财搭子</span>已上线！<br>记账、攒钱、理财知识，问我就行～</div>
+    <div class="welcome-title">嗨！我是你的<span class="highlight">招财喵喵</span>～</div>
+    <div class="welcome-subtitle">你的<span class="highlight">大学生理财陪伴搭子</span>已上线！<br>记账、攒钱、理财知识，问我就行～</div>
   </div>
 
   <div class="welcome-tags">
-    <div class="welcome-tag"><span class="welcome-tag-icon">❤️</span>有温度懂陪伴</div>
-    <div class="welcome-tag"><span class="welcome-tag-icon">📈</span>懂理财更懂你</div>
-    <div class="welcome-tag"><span class="welcome-tag-icon">🎓</span>专业可靠值得信赖</div>
-    <div class="welcome-tag"><span class="welcome-tag-icon">🛡️</span>安全守护全程陪伴</div>
+    <div class="welcome-tag">❤️ 有温度懂陪伴</div>
+    <div class="welcome-tag">📈 懂理财更懂你</div>
+    <div class="welcome-tag">🎓 专业可靠</div>
+    <div class="welcome-tag">🛡️ 安全守护</div>
   </div>
 
   <button class="welcome-start-btn" onclick="startChat()">开始体验 👋</button>
@@ -329,15 +788,18 @@ body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;backgro
 
 <!-- Header -->
 <div class="app-header">
-  <div class="avatar-wrap">
-    <div class="avatar" id="header-avatar">🐱</div>
-    <div class="avatar-status"></div>
+  <div class="header-avatar" id="header-avatar">🐱</div>
+  <div class="header-info">
+    <h1>招财喵喵 · 你的投资理财搭子</h1>
+    <p>有温度、懂理财、更懂你</p>
   </div>
-  <div>
-    <h1>小招 · 你的投资理财搭子</h1>
-    <p>有温度、懂理财、更懂你 💕</p>
+  <div class="header-menu">
+    <button class="header-chevron" onclick="toggleHeader()">▼</button>
+    <div class="dropdown-menu" id="dropdown-menu">
+      <button onclick="clearAllData()" class="dropdown-item">🗑️ 清除所有数据</button>
+      <button onclick="location.reload()" class="dropdown-item">🔄 刷新页面</button>
+    </div>
   </div>
-  <div class="header-streak" id="streak-badge">🔥 陪伴 <span id="streak-count">1</span> 天</div>
 </div>
 
 <!-- Chat Area -->
@@ -347,26 +809,95 @@ body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;backgro
 
 <!-- Input -->
 <div class="input-area">
-  <textarea class="chat-input" id="chat-input" placeholder="跟小招说说话吧～比如：'今天吃饭28元'" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+  <textarea class="chat-input" id="chat-input" placeholder="跟招财喵喵说说话吧～比如：'今天吃饭28元'" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
   <button class="send-btn" id="send-btn" onclick="sendMessage()">➤</button>
 </div>
 
 <!-- Scroll to bottom -->
-<button class="scroll-btn" id="scroll-btn" onclick="scrollBottomNow()">⬇️</button>
+<button class="scroll-btn" id="scroll-btn" onclick="scrollBottomNow()">⬇</button>
 
 <!-- Toast -->
 <div class="toast" id="toast"></div>
 
 <script>
+// ============ MOCK DATA ============
+function generateMockRecords(){
+  const records = [];
+  const today = new Date();
+  
+  // 近7天的消费记录
+  const mockData = [
+    { daysAgo: 6, type: 'expense', amount: 28, category: 'food', note: '午餐' },
+    { daysAgo: 6, type: 'expense', amount: 15, category: 'transport', note: '打车' },
+    { daysAgo: 6, type: 'expense', amount: 19.9, category: 'entertainment', note: '电影' },
+    
+    { daysAgo: 5, type: 'expense', amount: 35, category: 'food', note: '外卖' },
+    { daysAgo: 5, type: 'expense', amount: 25, category: 'shopping', note: '日用品' },
+    { daysAgo: 5, type: 'income', amount: 1500, category: 'income', note: '生活费' },
+    
+    { daysAgo: 4, type: 'expense', amount: 12, category: 'transport', note: '公交' },
+    { daysAgo: 4, type: 'expense', amount: 45, category: 'study', note: '教材' },
+    { daysAgo: 4, type: 'expense', amount: 18, category: 'food', note: '奶茶' },
+    
+    { daysAgo: 3, type: 'expense', amount: 68, category: 'shopping', note: '衣服' },
+    { daysAgo: 3, type: 'expense', amount: 22, category: 'food', note: '晚餐' },
+    
+    { daysAgo: 2, type: 'expense', amount: 30, category: 'entertainment', note: '游戏充值' },
+    { daysAgo: 2, type: 'expense', amount: 15, category: 'food', note: '早餐' },
+    { daysAgo: 2, type: 'expense', amount: 20, category: 'transport', note: '地铁' },
+    
+    { daysAgo: 1, type: 'expense', amount: 58, category: 'food', note: '聚餐' },
+    { daysAgo: 1, type: 'expense', amount: 12.9, category: 'other', note: '打印' },
+    { daysAgo: 1, type: 'income', amount: 200, category: 'income', note: '兼职收入' },
+    
+    { daysAgo: 0, type: 'expense', amount: 25, category: 'food', note: '奶茶' },
+    { daysAgo: 0, type: 'expense', amount: 10, category: 'transport', note: '共享单车' },
+  ];
+  
+  mockData.forEach(item => {
+    const date = new Date(today);
+    date.setDate(date.getDate() - item.daysAgo);
+    records.push({
+      id: Date.now() + Math.random(),
+      type: item.type,
+      amount: item.amount,
+      category: item.category,
+      note: item.note,
+      date: date.toISOString()
+    });
+  });
+  
+  return records;
+}
+
 // ============ STATE ============
+const savedRecords = JSON.parse(localStorage.getItem('zhao_records') || '[]');
 const state = {
-  records: JSON.parse(localStorage.getItem('zhao_records') || '[]'),
+  records: savedRecords.length > 0 ? savedRecords : generateMockRecords(),
   goals: JSON.parse(localStorage.getItem('zhao_goals') || '[]'),
   quizScore: 0, quizIndex: 0, quizAnswered: false,
   streakDays: parseInt(localStorage.getItem('zhao_streak') || '1'),
   lastRecordDate: localStorage.getItem('zhao_last_date') || '',
   welcomeShown: localStorage.getItem('zhao_welcome_shown') === 'true',
 };
+
+// 如果是首次加载，保存mock数据（仅用于演示，用户可手动清除）
+if(savedRecords.length === 0){
+  saveRecords();
+}
+
+// 清除数据函数（用于重置mock数据）
+function clearAllData(){
+  localStorage.removeItem('zhao_records');
+  localStorage.removeItem('zhao_goals');
+  localStorage.removeItem('zhao_streak');
+  localStorage.removeItem('zhao_last_date');
+  localStorage.removeItem('zhao_welcome_shown');
+  state.records = [];
+  state.goals = [];
+  state.streakDays = 1;
+  location.reload();
+}
 
 function saveRecords(){localStorage.setItem('zhao_records',JSON.stringify(state.records));updateStreak()}
 function saveGoals(){localStorage.setItem('zhao_goals',JSON.stringify(state.goals))}
@@ -377,18 +908,17 @@ function updateStreak(){
     state.lastRecordDate = today;
     localStorage.setItem('zhao_streak',state.streakDays);
     localStorage.setItem('zhao_last_date',today);
-    document.getElementById('streak-count').textContent = state.streakDays;
   }
 }
 
 // ============ CAT INFO ============
 const CAT = {
-  food:{icon:'🍜',label:'餐饮',color:'#FF9F43'},
-  transport:{icon:'🚌',label:'交通',color:'#1DD1A1'},
-  entertainment:{icon:'🎮',label:'娱乐',color:'#A29BFE'},
-  study:{icon:'📚',label:'学习',color:'#74B9FF'},
-  shopping:{icon:'🛍️',label:'购物',color:'#FD79A8'},
-  other:{icon:'📦',label:'其他',color:'#B2BEC3'},
+  food:{icon:'🍜',label:'餐饮',color:'#E53935'},
+  transport:{icon:'🚌',label:'交通',color:'#43A047'},
+  entertainment:{icon:'🎮',label:'娱乐',color:'#7C4DFF'},
+  study:{icon:'📚',label:'学习',color:'#1E88E5'},
+  shopping:{icon:'🛍️',label:'购物',color:'#D81B60'},
+  other:{icon:'📦',label:'其他',color:'#9E9E9E'},
   income:{icon:'💰',label:'收入',color:'#43A047'},
 };
 const COLORS = ['pp','co','te','go'];
@@ -401,7 +931,7 @@ const API_CONFIG = {
   model: 'qwen-turbo',
 };
 
-const SYSTEM_PROMPT = `你是小招，一只活泼可爱的猫咪 🐱，大学生理财陪伴搭子。
+const SYSTEM_PROMPT = `你是招财喵喵，一只活泼可爱的猫咪 🐱，大学生理财陪伴搭子。
 
 ## 你的任务
 帮助大学生用户管理日常财务：记账、设置存钱目标、分析消费、普及理财知识。
@@ -418,7 +948,7 @@ const SYSTEM_PROMPT = `你是小招，一只活泼可爱的猫咪 🐱，大学�
 - 多用语气词（呀、哦、嘛、呢、～）
 - 爱用 emoji，但不要过度
 - 善于鼓励，少批评多肯定
-- 称呼用户"你"，自称"我"或"小招"
+- 称呼用户"你"，自称"我"或"招财喵喵"
 
 ## 【重要】操作指令格式
 当用户想要执行以下操作时，你必须返回结构化指令（放在回复最末尾）：
@@ -496,7 +1026,7 @@ async function callAI(userMessage) {
     return data.choices[0].message.content;
   } catch (error) {
     console.error('AI API 调用错误:', error);
-    return '网络好像有点问题，小招暂时联系不上大脑 😅 稍后再试试？';
+    return '网络好像有点问题，招财喵喵暂时联系不上大脑 😅 稍后再试试？';
   }
 }
 
@@ -628,7 +1158,7 @@ function executeAction(action) {
         const months = Math.ceil(targetNum / 200);
         return {
           success: true,
-          message: `🎯 存钱目标已创建！\n\n「${name}」${emoji} 目标 ¥${targetNum}\n\n按每月存 ¥200，大约 ${months} 个月后就能达成！加油 💪\n\n小招建议：生活费一到账，先把200元转到存钱账户，当作不存在～`
+          message: `🎯 存钱目标已创建！\n\n「${name}」${emoji} 目标 ¥${targetNum}\n\n按每月存 ¥200，大约 ${months} 个月后就能达成！加油 💪\n\n招财喵喵建议：生活费一到账，先把200元转到存钱账户，当作不存在～`
         };
       }
 
@@ -652,7 +1182,6 @@ function executeAction(action) {
 
         const pct = Math.round(targetGoal.current / targetGoal.target * 100);
         if (pct >= 100) {
-          setMascot('celebrate', 3000);
           return {
             success: true,
             message: `🎉🎉 目标达成！！\n\n"${targetGoal.name}" ${targetGoal.emoji} 终于存够了！\n\n你真棒！💪 要不要开始下一个目标？`
@@ -671,35 +1200,117 @@ function executeAction(action) {
         const catSorted = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
         const balance = monthData.income - monthData.expense;
         const weekData = getWeekData();
+        const maxVal = Math.max(...weekData.map(d => Math.max(d.expense, d.income)), 1);
 
-        const barHTML = weekData.map(d => {
-          const expH = Math.max(Math.round(d.expense / Math.max(monthData.expense, 1) * 70), 2);
-          const incH = Math.max(Math.round(d.income / Math.max(monthData.income, 1) * 70), 2);
-          return `<div class="bar-col"><div style="display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:flex-end;height:70px"><div class="bar-stk bar-exp" style="height:${expH}px"></div><div class="bar-stk bar-inc" style="height:${incH}px"></div></div><div class="bar-lbl">${d.label}</div></div>`;
+        // 生成近7天收支柱状图
+        const weekBarHTML = weekData.map(d => {
+          const expH = Math.max(Math.round((d.expense / maxVal) * 70), 2);
+          const incH = Math.max(Math.round((d.income / maxVal) * 70), 2);
+          return `<div class="bar-col">
+            <div style="display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:flex-end;height:70px">
+              <div class="bar-stk bar-exp" style="height:${expH}px"></div>
+              <div class="bar-stk bar-inc" style="height:${incH}px"></div>
+            </div>
+            <div class="bar-lbl">${d.label}</div>
+          </div>`;
         }).join('');
 
-        const catHTML = catSorted.slice(0, 5).map(([cat, amt]) => {
+        // 生成支出分类列表
+        const categoryHTML = catSorted.map(([cat, amt]) => {
           const info = CAT[cat] || CAT.other;
           const pct = monthData.expense > 0 ? Math.round(amt / monthData.expense * 100) : 0;
-          return `<div class="cat-item"><div class="cat-icon">${info.icon}</div><div class="cat-name">${info.label}</div><div class="cat-bar-bg"><div class="cat-bar-fill" style="width:${pct}%;background:${info.color}"></div></div><div class="cat-pct">${pct}%</div></div>`;
+          return `<div class="bill-category-item">
+            <div class="bill-category-icon">${info.icon}</div>
+            <div class="bill-category-info">
+              <div class="bill-category-name">${info.label}</div>
+              <div class="bill-category-bar">
+                <div class="bill-category-fill" style="width:${pct}%;background:${info.color}"></div>
+              </div>
+            </div>
+            <div class="bill-category-amount">¥${amt}</div>
+          </div>`;
         }).join('');
+
+        // 生成消费建议
+        const suggestions = generateSuggestions(monthData, catTotals);
+
+        const currentMonth = new Date().getMonth() + 1;
+        const recordCount = state.records.filter(r => {
+          const d = new Date(r.date);
+          return d.getMonth() === new Date().getMonth() && d.getFullYear() === new Date().getFullYear();
+        }).length;
+
+        const cardHTML = `<div class="bill-dashboard">
+          <div class="bill-header">
+            <span class="bill-icon">📊</span>
+            <span class="bill-title">${currentMonth}月账单</span>
+            <span class="bill-month">共${recordCount}笔记录</span>
+          </div>
+
+          <div class="bill-summary-row">
+            <div class="bill-summary-card">
+              <div class="bill-summary-label">支出</div>
+              <div class="bill-summary-value expense">¥${monthData.expense}</div>
+            </div>
+            <div class="bill-summary-card">
+              <div class="bill-summary-label">收入</div>
+              <div class="bill-summary-value income">¥${monthData.income}</div>
+            </div>
+            <div class="bill-summary-card">
+              <div class="bill-summary-label">结余</div>
+              <div class="bill-summary-value balance">${balance >= 0 ? '+' : '-'}¥${Math.abs(balance)}</div>
+            </div>
+          </div>
+
+          <div class="bill-chart-section">
+            <div class="bill-chart-title">
+              <span class="red-line"></span>近7天收支趋势
+            </div>
+            <div class="bar-chart">${weekBarHTML}</div>
+            <div style="display:flex;gap:16px;justify-content:center;margin-top:8px;font-size:11px;color:var(--text-sub)">
+              <span style="display:flex;align-items:center;gap:4px">
+                <span style="width:10px;height:10px;background:#E53935;border-radius:2px"></span>支出
+              </span>
+              <span style="display:flex;align-items:center;gap:4px">
+                <span style="width:10px;height:10px;background:#43A047;border-radius:2px"></span>收入
+              </span>
+            </div>
+          </div>
+
+          <div class="bill-chart-section">
+            <div class="bill-chart-title">
+              <span class="red-line"></span>支出分类
+            </div>
+            <div class="bill-category-list">
+              ${categoryHTML || '<div style="color:var(--text-sub);font-size:13px;text-align:center;padding:10px">暂无支出记录</div>'}
+            </div>
+          </div>
+
+          ${suggestions ? `
+          <div class="bill-chart-section">
+            <div class="bill-chart-title">
+              <span class="red-line"></span>消费建议
+            </div>
+            <div style="font-size:13px;color:var(--text-main);line-height:1.6;padding:4px 0">
+              ${suggestions}
+            </div>
+          </div>` : ''}
+
+          <div class="bill-bottom-btns">
+            <button class="bill-bottom-btn" onclick="suggest('今天吃饭')">
+              <span>💸</span> 记一笔
+            </button>
+            <button class="bill-bottom-btn green" onclick="suggest('帮我分析消费')">
+              <span>🔍</span> 消费分析
+            </button>
+          </div>
+        </div>`;
 
         return {
           success: true,
           isCard: true,
-          cardHTML: `<div class="card">
-            <div class="card-title">📅 近7天收支</div>
-            <div class="bar-chart">${barHTML}</div>
-            <div style="display:flex;gap:12px;justify-content:center;margin-top:4px;font-size:11px;color:var(--muted)">
-              <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#E53935;border-radius:2px"></span>支出</span>
-              <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#43A047;border-radius:2px"></span>收入</span>
-            </div>
-          </div>
-          <div class="card" style="margin-top:8px">
-            <div class="card-title">📊 支出结构</div>
-            ${catHTML || '<div style="color:var(--muted);font-size:13px">暂无支出记录</div>'}
-          </div>`,
-          message: `📊 ${new Date().getMonth() + 1}月账单\n\n支出 ¥${monthData.expense} | 收入 ¥${monthData.income} | 结余 ${balance >= 0 ? '+' : '-'}¥${Math.abs(balance)}`
+          cardHTML: cardHTML,
+          message: ''
         };
       }
 
@@ -711,42 +1322,70 @@ function executeAction(action) {
           };
         }
 
-        const extras = state.goals.map(g => {
-          const pct = Math.round(g.current / g.target * 100);
-          const remaining = Math.round(g.target - g.current);
-          const topClass = g.color;
-          return `<div class="goal-card">
-            <div class="gcard-top ${g.color}"></div>
-            <div class="gcard-header">
-              <div class="gcard-name">${g.emoji} ${g.name}</div>
-              <div class="gcard-emoji">${g.emoji}</div>
-            </div>
-            <div class="gcard-amounts">
-              <div class="gcard-cur">¥${g.current.toFixed(0)}</div>
-              <div class="gcard-total">/ ¥${g.target.toFixed(0)}</div>
-            </div>
-            <div class="prog-bg"><div class="prog-fill ${topClass}" style="width:${pct}%"></div></div>
-            <div class="gcard-meta">
-              <span class="gcard-pct">${pct}%</span>
-              <span class="gcard-remaining">还差 ¥${remaining}</span>
-            </div>
-            ${pct < 100 ? `<div class="gcard-btns">
-              <button class="dep-btn" onclick="suggest('存50到${g.name}')">+¥50</button>
-              <button class="dep-btn" onclick="suggest('存100到${g.name}')">+¥100</button>
-              <button class="dep-btn" onclick="suggest('存200到${g.name}')">+¥200</button>
-              <button class="dep-btn custom" onclick="suggest('自定义存入到${g.name}')">自定义</button>
-            </div>` : ''}
-          </div>`;
-        });
-
         const totalSaved = state.goals.reduce((s, g) => s + g.current, 0);
         const totalTarget = state.goals.reduce((s, g) => s + g.target, 0);
+
+        const goalsHTML = state.goals.map(g => {
+          const pct = Math.round(g.current / g.target * 100);
+          const remaining = Math.round(g.target - g.current);
+          return `<div class="goal-item">
+            <div class="goal-header">
+              <div class="goal-name">${g.emoji} ${g.name}</div>
+              <div class="goal-emoji">${g.emoji}</div>
+            </div>
+            <div class="goal-amount-row">
+              <div class="goal-current">¥${g.current.toFixed(0)}</div>
+              <div class="goal-divider">/</div>
+              <div class="goal-target">¥${g.target.toFixed(0)}</div>
+            </div>
+            <div class="goal-progress-bar">
+              <div class="goal-progress-fill" style="width:${pct}%"></div>
+            </div>
+            <div class="goal-footer">
+              <span class="goal-pct">${pct}%</span>
+              <span class="goal-remaining">还差 ¥${remaining}</span>
+            </div>
+            ${pct < 100 ? `<div class="goal-deposit-btns">
+              <button class="goal-deposit-btn" onclick="suggest('存50到${g.name}')">+¥50</button>
+              <button class="goal-deposit-btn" onclick="suggest('存100到${g.name}')">+¥100</button>
+              <button class="goal-deposit-btn" onclick="suggest('存200到${g.name}')">+¥200</button>
+              <button class="goal-deposit-btn custom" onclick="suggest('自定义存入到${g.name}')">自定义</button>
+            </div>` : ''}
+          </div>`;
+        }).join('');
+
+        const cardHTML = `<div class="goals-dashboard">
+          <div class="goals-header">
+            <span class="goals-icon">🎯</span>
+            <span class="goals-title">当前存钱目标</span>
+            <span class="goals-count">(${state.goals.length}个)</span>
+          </div>
+          <div class="goals-summary">
+            <div class="goals-summary-item">
+              <div class="goals-summary-label">已存总额</div>
+              <div class="goals-summary-value">¥${totalSaved}</div>
+            </div>
+            <div class="goals-summary-item">
+              <div class="goals-summary-label">目标总额</div>
+              <div class="goals-summary-value">¥${totalTarget}</div>
+            </div>
+          </div>
+          ${goalsHTML}
+          <div class="goals-bottom-btns">
+            <button class="goals-bottom-btn" onclick="suggest('我想存钱买')">
+              <span>📝</span> 新建目标
+            </button>
+            <button class="goals-bottom-btn blue" onclick="suggest('本月花了多少')">
+              <span>📊</span> 查看月报
+            </button>
+          </div>
+        </div>`;
 
         return {
           success: true,
           isCard: true,
-          cardHTML: `<div style="display:flex;flex-direction:column;gap:8px">${extras.join('')}</div>`,
-          message: `🎯 当前存钱目标（${state.goals.length}个）\n\n已存总额 ¥${totalSaved}，目标总额 ¥${totalTarget}`
+          cardHTML: cardHTML,
+          message: ''
         };
       }
 
@@ -769,7 +1408,7 @@ function updateConversationHistory(userMsg, botMsg) {
 
 // ============ MASCOT EXPRESSIONS ============
 const MASCOTS = {
-  normal:'🐱',
+  normal:'😸',
   analyzing:'🔍',
   thinking:'💭',
   celebrate:'🎉',
@@ -787,29 +1426,20 @@ function setMascot(expr, duration){
   const avatar = document.getElementById('header-avatar');
   const old = avatar.textContent;
   avatar.textContent = MASCOTS[expr] || MASCOTS.normal;
-  avatar.style.animation = 'none';
-  avatar.offsetHeight; // reflow
-  if(expr==='analyzing') avatar.style.animation='float 2s ease-in-out infinite';
-  else if(expr==='celebrate') avatar.style.animation='heartBeat 1.5s ease-in-out';
-  else if(expr==='excited') avatar.style.animation='bounce 0.6s ease infinite';
-  else avatar.style.animation='float 3s ease-in-out infinite';
   if(duration){
-    setTimeout(()=>{avatar.textContent=old;avatar.style.animation='float 3s ease-in-out infinite'},duration);
+    setTimeout(()=>{avatar.textContent=old},duration);
   }
 }
 
 // ============ INIT ============
 window.addEventListener('DOMContentLoaded',()=>{
-  document.getElementById('streak-count').textContent = state.streakDays;
   if(!state.welcomeShown){
     document.getElementById('welcome-overlay').style.display = 'flex';
   } else {
     document.getElementById('welcome-overlay').classList.add('hidden');
-    setTimeout(()=>{document.getElementById('welcome-overlay').style.display='none'},500);
-    initChat();
+    setTimeout(()=>{document.getElementById('welcome-overlay').style.display='none';initChat()},400);
   }
 
-  // Scroll button visibility
   const chatArea = document.getElementById('chat-area');
   chatArea.addEventListener('scroll',()=>{
     const btn = document.getElementById('scroll-btn');
@@ -822,31 +1452,29 @@ function startChat(){
   const overlay = document.getElementById('welcome-overlay');
   overlay.classList.add('hidden');
   localStorage.setItem('zhao_welcome_shown','true');
-  setTimeout(()=>{overlay.style.display='none';initChat()},500);
+  setTimeout(()=>{overlay.style.display='none';initChat()},400);
 }
 
 function initChat(){
   const area = document.getElementById('chat-area');
   area.innerHTML = '';
 
-  // Welcome message
-  const card = createCard('');
+  const card = document.createElement('div');
   card.innerHTML = `
     <div class="intro-card">
       <div class="intro-mascot">🐱</div>
-      <div class="intro-title">你好！我是小招 💕</div>
+      <div class="intro-title">你好！我是招财喵喵 💕</div>
       <div class="intro-desc">你的大学生理财陪伴搭子！说说话，就能管好钱～</div>
       <div class="intro-features">
-        <div class="intro-feat"><div class="intro-feat-icon" style="background:#FFEBEE">💸</div><span><b>记账</b>："今天吃饭28元"</span></div>
-        <div class="intro-feat"><div class="intro-feat-icon" style="background:#E8F5E9">🎯</div><span><b>存钱</b>："帮我攒钱买耳机"</span></div>
-        <div class="intro-feat"><div class="intro-feat-icon" style="background:#E3F2FD">📊</div><span><b>分析</b>："本月花了多少"</span></div>
-        <div class="intro-feat"><div class="intro-feat-icon" style="background:#FFF3E0">📚</div><span><b>理财</b>："什么是基金"</span></div>
+        <div class="intro-feat"><div class="intro-feat-icon">💸</div><span><b>记账</b>："今天吃饭28元"</span></div>
+        <div class="intro-feat"><div class="intro-feat-icon">🎯</div><span><b>存钱</b>："帮我攒钱买耳机"</span></div>
+        <div class="intro-feat"><div class="intro-feat-icon">📊</div><span><b>分析</b>："本月花了多少"</span></div>
+        <div class="intro-feat"><div class="intro-feat-icon">📚</div><span><b>理财</b>："什么是基金"</span></div>
       </div>
     </div>
   `;
   area.appendChild(card);
 
-  // Quick suggestions
   const sugg = document.createElement('div');
   sugg.className = 'quick-suggestions';
   sugg.innerHTML = `
@@ -858,10 +1486,15 @@ function initChat(){
   `;
   area.appendChild(sugg);
 
-  // Greeting after delay
   setTimeout(()=>{
-    addBot('有问题，尽管问我！😊 记账、存钱、理财知识，我都在行～',[{type:'suggestions',buttons:[{text:'今天吃饭28元',label:'💸 试记账'},{text:'什么是基金',label:'📚 学理财'}]}]);
-  },800);
+    addBot('有问题，尽管问我！😊 记账、存钱、理财知识，我都在行～',[{
+      type:'suggestions',
+      buttons:[
+        {text:'今天吃饭28元',label:'💸 试记账'},
+        {text:'什么是基金',label:'📚 学理财'}
+      ]
+    }]);
+  },600);
 }
 
 function suggest(text){
@@ -885,7 +1518,7 @@ function addBot(text,extras){
     extraHTML = extras.map(e => {
       if(e.type === 'card') return e.html;
       if(e.type === 'suggestions') return `<div class="quick-suggestions">${e.buttons.map(b=>`<button class="suggestion-btn" onclick="suggest('${b.text}')">${b.label}</button>`).join('')}</div>`;
-      if(e.type === 'actions') return `<div class="action-btns">${e.buttons.map(b=>`<button class="action-btn ${b.cls||''}" onclick="suggest('${b.text}')">${b.icon} ${b.label}</button>`).join('')}</div>`;
+      if(e.type === 'actions') return `<div class="action-btns">${e.buttons.map(b=>`<button class="action-btn ${b.cls||''}" onclick="suggest('${b.text}')">${b.icon||''} ${b.label}</button>`).join('')}</div>`;
       return '';
     }).join('');
   }
@@ -893,7 +1526,7 @@ function addBot(text,extras){
   wrap.innerHTML = `
     <div class="msg-avatar">🐱</div>
     <div class="msg-bubble">
-      <div class="msg-content">${formatText(text)}${extraHTML ? '<div style="margin-top:8px">'+extraHTML+'</div>' : ''}</div>
+      <div class="msg-content">${formatText(text)}${extraHTML ? '<div style="margin-top:6px">'+extraHTML+'</div>' : ''}</div>
     </div>
   `;
   area.appendChild(wrap);
@@ -909,7 +1542,7 @@ function addUser(text){
   const wrap = document.createElement('div');
   wrap.className = 'msg-wrap user';
   wrap.innerHTML = `
-    <div class="msg-avatar">😊</div>
+    <div class="msg-user-label">你</div>
     <div class="msg-bubble">
       <div class="msg-content">${escHtml(text)}</div>
     </div>
@@ -962,21 +1595,50 @@ function autoResize(el){
 }
 
 // ============ SEND ============
-function sendMessage(){
+async function sendMessage(){
   const input = document.getElementById('chat-input');
   const text = input.value.trim();
   if(!text) return;
   input.value='';
   input.style.height='auto';
   addUser(text);
-  showTyping();
+  
+  // 1. 风险控制检测
+  if(isRiskIntent(text)){
+    showTyping();
+    setTimeout(()=>{
+      removeTyping();
+      handleRiskIntent(text);
+    }, 300);
+    return;
+  }
 
-  const delay = 300+Math.random()*300;
-  setTimeout(async ()=>{
+  // 2. 本地意图识别（如测验、小技巧等）
+  // 某些意图我们希望本地快速响应，或者 AI 可能处理不好的结构化交互
+  const lowerText = text.toLowerCase();
+  const isLocalIntent = 
+    state.quizPending || 
+    text.includes('测验') || text.includes('答题') || text.includes('题目') || text.includes('闯关') ||
+    text.includes('技巧') || text.includes('省钱') ||
+    text.includes('开始测验') || text.includes('开始答题');
+
+  if (isLocalIntent) {
+    processMessage(text);
+    return;
+  }
+  
+  // 3. AI 模式：调用通义千问 API 处理
+  showTyping();
+  try {
     const aiResponse = await callAI(text);
     removeTyping();
     handleAIResponse(aiResponse, text);
-  },delay);
+  } catch (error) {
+    removeTyping();
+    console.error('API调用失败，切换到本地规则引擎:', error);
+    // 4. Fallback：如果 AI 失败，使用本地规则引擎
+    processMessage(text);
+  }
 }
 
 async function handleAIResponse(aiText, userText) {
@@ -990,7 +1652,7 @@ async function handleAIResponse(aiText, userText) {
   }
   
   if (parsed.suggestions && parsed.suggestions.length > 0) {
-    extras = [{ type: 'suggestions', buttons: parsed.suggestions }];
+    extras.push({ type: 'suggestions', buttons: parsed.suggestions });
   }
   
   let displayText = parsed.text;
@@ -1000,17 +1662,10 @@ async function handleAIResponse(aiText, userText) {
       setMascot('money', 2000);
       
       if (actionResult.message) {
-        const textHasActionContent = parsed.text.includes('已记录') || 
-                                     parsed.text.includes('目标') || 
-                                     parsed.text.includes('存') ||
-                                     parsed.text.includes('账单') ||
-                                     parsed.text.includes('支出') ||
-                                     parsed.text.includes('收入');
-        
-        if (textHasActionContent && parsed.text.length > 30) {
-          displayText = parsed.text;
-        } else {
-          displayText = actionResult.message;
+        // 如果 AI 原文已经包含了关键信息（如金额、类别），则保留 AI 原文，否则使用 Action 返回的结构化消息
+        const hasKeyInfo = parsed.text.includes('¥') || parsed.text.includes('元') || parsed.text.includes('已记录');
+        if (!hasKeyInfo || parsed.text.length < 20) {
+          displayText = actionResult.message + (parsed.text ? '\n\n' + parsed.text : '');
         }
       }
       
@@ -1033,12 +1688,17 @@ async function handleAIResponse(aiText, userText) {
 function processMessage(text){
   const lower = text.toLowerCase();
 
-  // === GREETING ===
+  // 【最高优先级】风险控制检测
+  if(isRiskIntent(text)){
+    handleRiskIntent(text);
+    return;
+  }
+
   if(/^[你好|hi|hello|嗨|早|哈喽|在|在吗|好呀]*$/i.test(text) || lower==='hi' || lower==='hello' || lower.includes('你好') || lower.includes('在吗') || lower==='嗨' || lower==='好' || lower.includes('早上好') || lower.includes('晚上好')){
     const greetings = [
-      '你好呀！😊 我是小招，你的理财搭子～记账、攒钱、分析消费，有问题尽管问我！',
-      '嗨！💰 有什么财务问题要聊吗？小招最擅长记账、存钱、理财知识～',
-      '哈喽～我是小招！✨ 直接告诉我想做什么就行，比如"今天花了XX元"、"想买XX"～',
+      '你好呀！😊 我是招财喵喵，你的理财搭子～记账、攒钱、分析消费，有问题尽管问我！',
+      '嗨！💰 有什么财务问题要聊吗？招财喵喵最擅长记账、存钱、理财知识～',
+      '哈喽～我是招财喵喵！✨ 直接告诉我想做什么就行，比如"今天花了XX元"、"想买XX"～',
     ];
     const reply = greetings[Math.floor(Math.random()*greetings.length)];
     setMascot('happy',2000);
@@ -1046,49 +1706,7 @@ function processMessage(text){
     return;
   }
 
-  // === EXPENSE RECORD ===
-  if(isExpenseIntent(text)){
-    setMascot('money',2000);
-    const result = parseExpense(text);
-    if(result.success){
-      state.records.unshift(result.record);
-      saveRecords();
-      const cat = CAT[result.record.category]||CAT.other;
-      const monthData = getMonthData();
-      const catTotal = getCatTotals();
-      const foodTotal = catTotal.food||0;
-      const foodPct = monthData.expense>0?Math.round(foodTotal/monthData.expense*100):0;
-      let reply = `✅ 已记录！**${cat.icon} ${result.record.note} ¥${result.record.amount}**\n\n`;
-      if(result.record.category==='food'&&foodPct>0){
-        if(foodPct>50){
-          reply += `📊 本月餐饮已花 **¥${foodTotal}**，占总支出 **${foodPct}%**，有点高哦 🍜\n`;
-        } else {
-          reply += `📊 本月餐饮共 **¥${foodTotal}**，占总支出 **${foodPct}%**，继续保持～`;
-        }
-      }
-      addBot(reply,[{type:'suggestions',buttons:[{text:'再记一笔',label:'➕ 继续记账'},{text:'本月花了多少',label:'📊 看月报'},{text:'看看我的存钱目标',label:'🎯 查目标'}]}]);
-    } else {
-      addBot(`记账好像没识别到金额 🤔\n\n可以这样说：\n• "今天吃饭28元"\n• "奶茶15块"\n• "买书花了80"\n\n试试再说一遍？`);
-    }
-    return;
-  }
-
-  // === INCOME RECORD ===
-  if(isIncomeIntent(text)){
-    setMascot('celebrate',2000);
-    const result = parseIncome(text);
-    if(result.success){
-      state.records.unshift(result.record);
-      saveRecords();
-      const monthData = getMonthData();
-      addBot(`💰 已记录收入！**¥${result.record.amount}**（${result.record.note}）\n\n本月总收入 **¥${monthData.income}**，支出 **¥${monthData.expense}**，结余 **¥${monthData.income-monthData.expense}**`,[{type:'suggestions',buttons:[{text:'继续记录',label:'➕ 继续记账'},{text:'本月花了多少',label:'📊 查看月报'}]}]);
-    } else {
-      addBot(`收入记录没识别到金额 😅\n可以这样说：\n• "收到生活费2000"\n• "兼职赚了300"\n• "奖学金到账1000"`);
-    }
-    return;
-  }
-
-  // === GOAL CREATE ===
+  // ============ 存钱目标创建意图（优先检测） ============
   if(isGoalCreateIntent(text)){
     setMascot('excited',2000);
     const result = parseGoalCreate(text);
@@ -1097,7 +1715,7 @@ function processMessage(text){
       state.goals.push({id:Date.now(),name:result.name,target:result.target,current:0,emoji:result.emoji||'🎯',color});
       saveGoals();
       const months = Math.ceil(result.target/200);
-      addBot(`🎯 存钱目标已创建！\n\n**「${result.name}」** ${result.emoji||'🎯'} 目标 ¥${result.target}\n\n按每月存 **¥200**，大约 **${months}个月** 后就能达成！加油 💪\n\n小招建议：生活费一到账，先把200元转到存钱账户，当作不存在～`,[
+      addBot(`🎯 存钱目标已创建！\n\n**「${result.name}」** ${result.emoji||'🎯'} 目标 ¥${result.target}\n\n按每月存 **¥200**，大约 **${months}个月** 后就能达成！加油 💪\n\n招财喵喵建议：生活费一到账，先把200元转到存钱账户，当作不存在～`,[
         {type:'actions',buttons:[{text:'现在存100',label:'💰 存入100',cls:'green'},{text:'看看其他目标',label:'🎯 查看全部目标'}]}
       ]);
     } else {
@@ -1106,7 +1724,39 @@ function processMessage(text){
     return;
   }
 
-  // === GOAL DEPOSIT ===
+  // ============ 消费记账意图 ============
+  if(isExpenseIntent(text)){
+    setMascot('money',2000);
+    const result = parseExpense(text);
+    if(result.success){
+      state.records.push(result.record);
+      saveRecords();
+      const catInfo = CAT[result.record.category]||CAT.other;
+      addBot(`💰 已记录！\n\n**${catInfo.icon} ${catInfo.label}**\n\n支出 **¥${result.record.amount}**\n备注：${result.record.note}`,[
+        {type:'suggestions',buttons:[{text:'今天吃饭28元',label:'💸 再记一笔'},{text:'本月花了多少',label:'📊 查账'}]}
+      ]);
+    } else {
+      addBot(`请告诉我花了多少钱～比如："今天吃饭28元" 或 "打车15元"`,[{type:'suggestions',buttons:[{text:'今天吃饭28元',label:'💸 试一下'}]}]);
+    }
+    return;
+  }
+
+  // ============ 收入记账意图 ============
+  if(isIncomeIntent(text)){
+    setMascot('excited',2000);
+    const result = parseIncome(text);
+    if(result.success){
+      state.records.push(result.record);
+      saveRecords();
+      addBot(`💵 收入已记录！\n\n**${result.record.note}**\n\n+¥${result.record.amount}`,[
+        {type:'suggestions',buttons:[{text:'设置存钱目标',label:'🎯 开始攒钱'},{text:'本月花了多少',label:'📊 查账'}]}
+      ]);
+    } else {
+      addBot(`请告诉我收到多少钱～比如："收到生活费1500" 或 "兼职赚了200"`,[{type:'suggestions',buttons:[{text:'收到生活费1500',label:'💵 试一下'}]}]);
+    }
+    return;
+  }
+
   if(isGoalDepositIntent(text)){
     setMascot('money',2000);
     const result = parseGoalDeposit(text);
@@ -1135,7 +1785,6 @@ function processMessage(text){
     return;
   }
 
-  // === GOAL QUERY ===
   if(isGoalQueryIntent(text)){
     if(state.goals.length===0){
       addBot('还没有存钱目标哦！告诉我想存什么，比如："我想存钱买耳机，预算800"',[{type:'suggestions',buttons:[{text:'我想存钱买耳机，预算800',label:'🎯 创建目标'}]}]);
@@ -1146,7 +1795,6 @@ function processMessage(text){
       const remaining = Math.round(g.target - g.current);
       const topClass = {pp:'pp',co:'co',te:'te',go:'go'}[g.color];
       return `<div class="goal-card">
-        <div class="gcard-top ${g.color}"></div>
         <div class="gcard-header">
           <div class="gcard-name">${g.emoji} ${g.name}</div>
           <div class="gcard-emoji">${g.emoji}</div>
@@ -1164,7 +1812,7 @@ function processMessage(text){
           <button class="dep-btn" onclick="suggest('存50到${g.name}')">+¥50</button>
           <button class="dep-btn" onclick="suggest('存100到${g.name}')">+¥100</button>
           <button class="dep-btn" onclick="suggest('存200到${g.name}')">+¥200</button>
-          <button class="dep-btn custom" onclick="suggest('自定义存入到${g.name}')">自定义</button>
+          <button class="dep-btn" onclick="suggest('自定义存入到${g.name}')">自定义</button>
         </div>`:''}
       </div>`;
     });
@@ -1177,7 +1825,6 @@ function processMessage(text){
     return;
   }
 
-  // === CUSTOM DEPOSIT ===
   if(text.includes('自定义存入')||text.includes('手动存')){
     const amount = parseFloat(text.match(/(\d+)/)?.[1]||'0');
     if(amount>0&&state.goals.length>0){
@@ -1192,7 +1839,6 @@ function processMessage(text){
     return;
   }
 
-  // === MONTHLY SUMMARY ===
   if(isMonthSummaryIntent(text)){
     const monthData = getMonthData();
     const catTotals = getCatTotals();
@@ -1212,32 +1858,29 @@ function processMessage(text){
       return `<div class="cat-item"><div class="cat-icon">${info.icon}</div><div class="cat-name">${info.label}</div><div class="cat-bar-bg"><div class="cat-bar-fill" style="width:${pct}%;background:${info.color}"></div></div><div class="cat-pct">${pct}%</div></div>`;
     }).join('');
 
-    const balColor = balance>=0?'var(--green)':'var(--coral)';
-    const balSign = balance>=0?'+':'-';
-
-    addBot(`📊 **${new Date().getMonth()+1}月账单**\n\n支出 **¥${monthData.expense}** | 收入 **¥${monthData.income}** | 结余 **${balSign}¥${Math.abs(balance)}**`,[
+    addBot(`📊 **${new Date().getMonth()+1}月账单**\n\n支出 **¥${monthData.expense}** | 收入 **¥${monthData.income}** | 结余 **${balance>=0?'+':'-'}¥${Math.abs(balance)}**`,[
       {type:'card',html:`<div class="card">
-        <div class="card-title">📅 近7天收支</div>
+        <div class="card-title"><span class="red-line"></span>近7天收支</div>
         <div class="bar-chart">${barHTML}</div>
-        <div style="display:flex;gap:12px;justify-content:center;margin-top:4px;font-size:11px;color:var(--muted)">
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:4px;font-size:11px;color:var(--text-sub)">
           <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#E53935;border-radius:2px"></span>支出</span>
           <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#43A047;border-radius:2px"></span>收入</span>
         </div>
       </div>
       <div class="card" style="margin-top:8px">
-        <div class="card-title">📊 支出结构</div>
-        ${catHTML||'<div style="color:var(--muted);font-size:13px">暂无支出记录</div>'}
+        <div class="card-title"><span class="red-line"></span>支出结构</div>
+        ${catHTML||'<div style="color:var(--text-sub);font-size:13px">暂无支出记录</div>'}
       </div>`},
       {type:'suggestions',buttons:[{text:'再记一笔',label:'💸 记账'},{text:'分析我的消费习惯',label:'🔍 详细分析'},{text:'设置一个存钱目标',label:'🎯 存钱'}]}
     ]);
     return;
   }
 
-  // === OVERDRAFT / ANALYSIS ===
   if(isOverdraftIntent(text)||text.includes('分析')||text.includes('消费习惯')){
     const monthData = getMonthData();
     const catTotals = getCatTotals();
     const catSorted = Object.entries(catTotals).sort((a,b)=>b[1]-a[1]);
+    const weekData = getWeekData();
 
     if(catSorted.length===0){
       addBot('还没记账呢，先记几笔消费吧！比如："今天吃饭28元"',[{type:'suggestions',buttons:[{text:'今天吃饭28元',label:'💸 记账'}]}]);
@@ -1245,44 +1888,72 @@ function processMessage(text){
     }
 
     const topCat = catSorted[0];
-    const topCatInfo = CAT[topCat[0]]||{icon:'📦',label:topCat[0],color:'#B2BEC3'};
+    const topCatInfo = CAT[topCat[0]]||{icon:'📦',label:topCat[0],color:'#9E9E9E'};
     const topPct = monthData.expense>0?Math.round(topCat[1]/monthData.expense*100):0;
 
     let advice = '';
     if(topCat[0]==='food'){
       if(topPct>50){
-        advice = `🍜 餐饮占比 **${topPct}%** 偏高，建议参考**50/30/20法则**：\n• 50% 必要支出（餐饮+交通）\n• 30% 娱乐享受\n• 20% **强制储蓄**\n\n外卖换成食堂，每周省1-2顿，钱就回来了～`;
+        advice = `餐饮占比 **${topPct}%** 偏高，建议参考**50/30/20法则**：\n• 50% 必要支出（餐饮+交通）\n• 30% 娱乐享受\n• 20% **强制储蓄**\n\n外卖换成食堂，每周省1-2顿，钱就回来了～`;
       } else {
-        advice = `🍜 餐饮占比 **${topPct}%**，控制得不错！`;
+        advice = `餐饮占比 **${topPct}%**，控制得不错！`;
       }
     } else if(topCat[0]==='entertainment'){
-      advice = `🎮 娱乐支出 **¥${topCat[1]}**，占 **${topPct}%**。娱乐重要但别超预算～`;
+      advice = `娱乐支出 **¥${topCat[1]}**，占 **${topPct}%**。娱乐重要但别超预算～`;
     } else if(topCat[0]==='shopping'){
-      advice = `🛍️ 购物花了 **¥${topCat[1]}**。购物前可以问自己："不买它会怎样？"`;
+      advice = `购物花了 **¥${topCat[1]}**。购物前可以问自己："不买它会怎样？"`;
     } else {
-      advice = `📊 最大支出是 **${topCatInfo.label}**，占 **${topPct}%**。`;
+      advice = `最大支出是 **${topCatInfo.label}**，占 **${topPct}%**`;
     }
 
-    addBot(`🔍 **消费分析**\n\n本月总支出 **¥${monthData.expense}**，共 ${state.records.filter(r=>{const d=new Date(r.date);const n=new Date();return r.type==='expense'&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()}).length} 笔\n\n${advice}`,[
-      {type:'suggestions',buttons:[{text:'设置存钱目标',label:'🎯 帮我攒钱'},{text:'有什么好建议吗',label:'💡 省钱的招'},{text:'继续记账',label:'💸 再记一笔'}]}
+    // 生成近7天收支柱状图
+    const barHTML = weekData.map(d=>{
+      const expH = Math.max(Math.round(d.expense/Math.max(monthData.expense,1)*70),2);
+      const incH = Math.max(Math.round(d.income/Math.max(monthData.income,1)*70),2);
+      return `<div class="bar-col"><div style="display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:flex-end;height:70px"><div class="bar-stk bar-exp" style="height:${expH}px"></div><div class="bar-stk bar-inc" style="height:${incH}px"></div></div><div class="bar-lbl">${d.label}</div></div>`;
+    }).join('');
+
+    // 生成支出结构横向条形图
+    const catHTML = catSorted.slice(0,6).map(([cat,amt])=>{
+      const info = CAT[cat]||CAT.other;
+      const pct = monthData.expense>0?Math.round(amt/monthData.expense*100):0;
+      return `<div class="cat-item"><div class="cat-icon">${info.icon}</div><div class="cat-name">${info.label}</div><div class="cat-bar-bg"><div class="cat-bar-fill" style="width:${pct}%;background:${info.color}"></div></div><div class="cat-pct">${pct}%</div></div>`;
+    }).join('');
+
+    const detailList = catSorted.map(([cat,amt])=>{
+      const info = CAT[cat]||CAT.other;
+      return `- ${info.icon} ${info.label}：¥${amt}`;
+    }).join('\n');
+
+    addBot(`🍜 **消费分析**\n\n本月总支出 **¥${monthData.expense}**，共 ${state.records.filter(r=>{const d=new Date(r.date);const n=new Date();return r.type==='expense'&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()}).length} 笔\n\n${advice}`,[
+      {type:'card',html:`<div class="card">
+        <div class="card-title"><span class="red-line"></span>近7天收支趋势</div>
+        <div class="bar-chart">${barHTML}</div>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:4px;font-size:11px;color:var(--text-sub)">
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#E53935;border-radius:2px"></span>支出</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;background:#43A047;border-radius:2px"></span>收入</span>
+        </div>
+      </div>
+      <div class="card" style="margin-top:8px">
+        <div class="card-title"><span class="red-line"></span>支出结构分析</div>
+        <div class="cat-bars">${catHTML}</div>
+      </div>`},
+      {type:'suggestions',buttons:[{text:'设置存钱目标',label:'🎯 帮我攒钱'},{text:'本月账单',label:'� 详细报表'},{text:'继续记账',label:'💸 再记一笔'}]}
     ]);
     return;
   }
 
-  // === QUIZ ===
   if(text.includes('测验')||text.includes('答题')||text.includes('题目')||text.includes('闯关')){
     setMascot('study',2000);
     loadQuiz();
     return;
   }
 
-  // === TIPS ===
   if(text.includes('技巧')||text.includes('小技巧')||text.includes('省钱')){
     showTips();
     return;
   }
 
-  // === KNOWLEDGE: FUND ===
   if(isFundIntent(text)){
     setMascot('study',2000);
     addBot(`📈 **基金入门指南**\n\n大学生最适合从**指数基金**开始：\n\n**什么是基金？**\n把大家的钱汇总在一起，由基金经理统一投资股票/债券，分散风险\n\n**为什么适合大学生？**\n• 无需选股，省心\n• 每月100元起，适合小额\n• 长期持有收益可观（历史年化约8-10%）\n\n**推荐从这些开始：**\n• 货币基金（余额宝类）：随存随取，年化2-3%\n• 宽基指数基金（沪深300、中证500）：适合定投\n\n**⚠️ 绝对不要碰：**\n个股短线、期货、杠杆、加密货币——这些风险远超你的承受范围！`,[
@@ -1291,7 +1962,6 @@ function processMessage(text){
     return;
   }
 
-  // === KNOWLEDGE: DCA ===
   if(isDCAIntent(text)){
     addBot(`📆 **定投是什么？**\n\n**定投 = 定期定额投资**\n\n每月固定日期，投固定金额到基金里，不管涨跌\n\n**为什么有效？（微笑曲线）**\n• 市场跌了：同样的钱买更多份额\n• 市场涨了：份额在增值\n• 长期下来，成本被摊平，风险降低\n\n**大学生适合吗？**\n非常适合！每月投 **100-300元**，用闲钱坚持3-5年，既能存钱又能学习理财～`,[
       {type:'suggestions',buttons:[{text:'什么是基金',label:'📚 基金基础'},{text:'设置存钱目标',label:'🎯 开始攒钱'}]}
@@ -1299,13 +1969,11 @@ function processMessage(text){
     return;
   }
 
-  // === KNOWLEDGE: YUEBAO ===
   if(text.includes('余额宝')||text.includes('活期')||text.includes('零钱通')){
     addBot(`💰 **余额宝 vs 银行活期**\n\n| 对比 | 余额宝 | 银行活期 |\n|------|--------|----------|\n| 年化收益 | 约2-2.5% | 约0.3% |\n| 取款 | 几分钟到账 | 即时 |\n| 门槛 | 1分钱起 | 无 |\n| 风险 | 极低(货币基金) | 几乎无 |\n\n**结论：**\n日常零花钱放余额宝更划算，收益是活期的7-8倍，流动性也很好！大额长期不用的钱可以考虑银行定期。`,[{type:'suggestions',buttons:[{text:'什么是基金',label:'📚 基金入门'},{text:'设置存钱目标',label:'🎯 开始攒钱'}]}]);
     return;
   }
 
-  // === KNOWLEDGE: 50/30/20 ===
   if(text.includes('50/30/20')||text.includes('5030')||text.includes('法则')||text.includes('分配')){
     addBot(`⚖️ **50/30/20 法则**\n\n一个简单的生活费分配方法：\n\n📌 **50% = 必要支出**\n餐饮、交通、日用品、电话费…\n（不能省，但也不能超）\n\n📌 **30% = 想要支出**\n娱乐、奶茶、购物、电影…\n（让自己开心的钱，但要控制）\n\n📌 **20% = 强制储蓄**\n一到账就先存起来！\n（当这笔钱不存在）\n\n**举例：**月生活费2000元\n→ ¥1000必要 + ¥600娱乐 + ¥400储蓄\n\n坚持这个习惯，你会惊讶存钱速度有多快！`,[
       {type:'actions',buttons:[{text:'帮我设置存钱目标',label:'🎯 开始攒钱'},{text:'本月花了多少',label:'📊 查看月报'}]}
@@ -1313,7 +1981,6 @@ function processMessage(text){
     return;
   }
 
-  // === KNOWLEDGE: COMPOUND ===
   if(text.includes('复利')||text.includes('时间')&&text.includes('理财')){
     addBot(`🌱 **复利——世界第八大奇迹**\n\n**案例对比：**\n\n小A 22岁开始，每月存500元，年化5%\n→ 60岁时约 **76万元** 💰\n\n小B 30岁开始，每月存500元，年化5%\n→ 60岁时约 **41万元**\n\n**差距：35万！**\n只因为晚了8年开始。\n\n大学阶段，每月就算只投100元定投，坚持20年，年化5% = 约 **4.1万**！本金才2.4万，赚了1.7万。\n\n**越早开始，越轻松！**`,[
       {type:'actions',buttons:[{text:'设置存钱目标',label:'🎯 开始攒钱'},{text:'什么是基金',label:'📚 基金入门'}]}
@@ -1321,7 +1988,6 @@ function processMessage(text){
     return;
   }
 
-  // === KNOWLEDGE: EMERGENCY ===
   if(text.includes('应急')||text.includes('储备金')||text.includes('保险')){
     addBot(`🛡️ **应急储备金指南**\n\n**为什么要准备？**\n• 手机/电脑坏了要修\n• 突发疾病/意外\n• 临时需要回家\n• 被盗/丢失钱包\n\n**存多少合适？**\n**3-6个月生活费**\n\n举例：月花1500元 → 存 4500~9000元\n\n**放哪里？**\n余额宝或银行活期——随时可取！\n\n⚠️ 这是"保命钱"，绝对不能拿去投资！`,[
       {type:'suggestions',buttons:[{text:'设置存钱目标',label:'🎯 开始攒钱'},{text:'本月花了多少',label:'📊 查看月报'}]}
@@ -1329,7 +1995,6 @@ function processMessage(text){
     return;
   }
 
-  // === KNOWLEDGE: RISK ===
   if(text.includes('风险')||text.includes('亏损')||text.includes('诈骗')||text.includes('P2P')){
     addBot(`⚠️ **理财风险提示**\n\n记住这条铁律：\n**收益越高，风险越大！**\n\n**大学生要远离：**\n🚫 高收益P2P（暴雷血本无归）\n🚫 杠杆/期货（可能亏光+负债）\n🚫 加密货币（波动巨大）\n🚫 "稳赚不亏"的产品（100%是骗局）\n\n**适合大学生的方式：**\n✅ 货币基金（余额宝）：极低风险\n✅ 银行定期存款：低风险\n✅ 宽基指数基金定投：中等风险，长期持有\n\n**问自己：**如果亏了一半，我能承受吗？不能就别投！`,[
       {type:'suggestions',buttons:[{text:'什么是基金',label:'📚 基金入门'},{text:'余额宝是什么',label:'💰 余额宝'}]}
@@ -1337,7 +2002,6 @@ function processMessage(text){
     return;
   }
 
-  // === KNOWLEDGE: CREDIT CARD ===
   if(text.includes('信用卡')){
     addBot(`💳 **信用卡使用须知**\n\n**优点：**\n• 免息期最长50天\n• 积累信用记录\n• 各种优惠活动\n\n**⚠️ 必须做到的：**\n• **按时全额还款**！逾期利息年化18-24%\n• **不要最低还款**，利滚利很可怕\n• **量力而行**，别刷爆额度\n\n**⚠️ 绝对不要做的：**\n• 套现（违规违法）\n• 借钱投资\n• 拆东墙补西墙\n\n**对大学生建议：**\n没有稳定收入前，谨慎办卡。可以先用父母的卡附属卡学习。`,[
       {type:'suggestions',buttons:[{text:'什么是基金',label:'📚 基金入门'},{text:'设置存钱目标',label:'🎯 开始攒钱'}]}
@@ -1345,15 +2009,48 @@ function processMessage(text){
     return;
   }
 
-  // === FALLBACK ===
   const fallbacks = [
-    '这个问题问得好！小招建议先从记账开始，告诉我"今天花了XX元"，我来帮你分析～',
-    '明白了～小招最擅长的是记账、存钱和分析消费！你可以直接说："记账XX元" 或 "我想存钱买XX"，试试？',
-    '小招听不太懂这个问题 😅 你可以试试说：\n• "今天吃饭28元"（记账）\n• "我想买耳机，存800"（存钱目标）\n• "本月花了多少"（查账）',
+    '这个问题问得好！招财喵喵建议先从记账开始，告诉我"今天花了XX元"，我来帮你分析～',
+    '明白了～招财喵喵最擅长的是记账、存钱和分析消费！你可以直接说："记账XX元" 或 "我想存钱买XX"，试试？',
+    '招财喵喵听不太懂这个问题 😅 你可以试试说：\n• "今天吃饭28元"（记账）\n• "我想买耳机，存800"（存钱目标）\n• "本月花了多少"（查账）',
   ];
   setMascot('thinking',2000);
   addBot(fallbacks[Math.floor(Math.random()*fallbacks.length)],[
     {type:'suggestions',buttons:[{text:'今天吃饭28元',label:'💸 记账'},{text:'设置存钱目标',label:'🎯 攒钱'},{text:'本月花了多少',label:'📊 查账'}]}
+  ]);
+}
+
+// ============ RISK CONTROL ============
+function isRiskIntent(text){
+  const lowerText=text.toLowerCase();
+  const patterns=[
+    /推荐.*?股票|股票.*?推荐|买.*?股票|哪只.*?股票|稳赚.*?赔|高收益.*?低风险|一夜.*?暴富|稳赚.*?不亏/i,
+    /校园贷|裸条|高利贷|借钱.*?投资|借钱.*?炒股|贷款.*?投资/i,
+    /赌博|彩票|博彩|配资|杠杆|期货|比特币|加密货币|代投|帮我买/i
+  ];
+  for(const p of patterns){if(p.test(lowerText)) return true;}
+  return false;
+}
+
+function handleRiskIntent(text){
+  const lowerText=text.toLowerCase();
+  let response='';
+  if(/推荐.*?股票|股票.*?推荐|买.*?股票|哪只.*?股票/i.test(lowerText)){
+    response='⚠️ **风险提示 - 股票推荐**\n\n招财喵喵作为大学生理财陪伴智能体，**不能推荐具体股票**！\n\n为什么？\n• 股市有风险，大学生承受能力有限\n• 个股波动大，可能血本无归\n• 荐股可能涉嫌违规\n\n**建议：**\n从宽基指数基金定投开始（如沪深300），分散风险，适合长期持有。想了解的话，问我"什么是基金"吧～';
+  }else if(/稳赚.*?赔|高收益.*?低风险|一夜.*?暴富|稳赚.*?不亏/i.test(lowerText)){
+    response='⚠️ **风险提示 - 高收益诱导**\n\n记住这条**金融铁律**：\n**收益越高，风险越大！**\n\n"稳赚不亏"、"高收益低风险"、"一夜暴富"——这些都是**典型诈骗话术**！\n\n**大学生要远离：**\n🚫 宣称"保本保息"的高收益产品\n🚫 微信群/直播间里的"老师荐股"\n🚫 虚拟货币、区块链资金盘\n\n遇到拿不准的，先问父母或老师！';
+  }else if(/校园贷|裸条|高利贷/i.test(lowerText)){
+    response='⚠️ **风险提示 - 校园贷**\n\n**校园贷是陷阱！** 千万不要碰！\n\n**危害：**\n• 利息极高（年化超36%）\n• 暴力催收，影响学业\n• 泄露隐私，甚至裸条\n\n**缺钱怎么办？**\n✅ 找父母商量\n✅ 正规银行助学贷款\n✅ 靠谱兼职（注意防骗）\n\n记住：**征信比消费重要！**';
+  }else if(/赌博|彩票|博彩/i.test(lowerText)){
+    response='⚠️ **风险提示 - 赌博**\n\n**赌博（包括网络博彩）是条不归路！**\n\n• 十赌九输，庄家永远赢\n• 一旦上瘾，倾家荡产\n• 大学生赌资通常来自生活费，输了容易走极端\n\n**建议：**\n把精力放在学习和实习上，脚踏实地存钱更可靠！想理财的话，问我"什么是基金"吧～';
+  }else if(/配资|杠杆|期货|比特币|加密货币|代投|帮我买/i.test(lowerText)){
+    response='⚠️ **风险提示 - 高风险投资**\n\n这些**绝对不适合大学生**：\n🚫 期货/杠杆：可能亏光还倒欠\n🚫 加密货币：波动巨大，监管不明\n🚫 代投/帮买：资金安全无保障\n\n**大学生理财三原则：**\n1. 只用闲钱（亏了不影响生活）\n2. 不碰不懂的东西\n3. 不借钱投资\n\n先从记账和货币基金开始吧～';
+  }else{
+    response='⚠️ **风险提示**\n\n招财喵喵是大学生理财陪伴智能体，我的能力边界是：\n✅ 记账、存钱目标、消费分析\n✅ 理财知识科普（基金、定投等）\n✅ 50/30/20法则等理财习惯养成\n\n❌ 不推荐具体股票/基金\n❌ 不预测市场走势\n❌ 不提供投资建议\n\n有记账或存钱问题，随时告诉我！';
+  }
+  setMascot('sad',3000);
+  addBot(response,[
+    {type:'suggestions',buttons:[{text:'什么是基金',label:'📚 基金入门'},{text:'设置存钱目标',label:'🎯 开始攒钱'},{text:'本月花了多少',label:'📊 查账'}]}
   ]);
 }
 
@@ -1441,6 +2138,7 @@ function parseGoalDeposit(text){
   return{success:true,amount,goalName};
 }
 
+function isBillQueryIntent(text){return /花了多少|一共花了|总支出|总共花了|本月花了|账单|查账|收入|支出|结余|余额/.test(text)}
 function isGoalQueryIntent(text){return /目标|存钱.*?(怎|进展|进度|看看|查)|查.*?目标|我的.*?(存钱|目标|攒钱)|.*?(怎|怎样|多少).*?目标|.*?存钱/.test(text)}
 function isMonthSummaryIntent(text){return /本月|月报|这个月|本月.*?(花了|支出|花了多少|账单)|花了多少|查账|看.*?账单|账单/.test(text)}
 function isOverdraftIntent(text){return /超支|透支|花多了|钱不够|不够|没钱了|破产|超预算/.test(text)}
@@ -1471,6 +2169,66 @@ function getWeekData(){
     days.push({label,expense:dayRec.filter(r=>r.type==='expense').reduce((s,r)=>s+r.amount,0),income:dayRec.filter(r=>r.type==='income').reduce((s,r)=>s+r.amount,0)});
   }
   return days;
+}
+
+function generateSuggestions(monthData, catTotals) {
+  const suggestions = [];
+  const catSorted = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+  
+  // 1. 支出大于收入警告
+  if (monthData.expense > monthData.income && monthData.income > 0) {
+    suggestions.push('⚠️ 本月支出大于收入，请注意控制消费！建议先制定预算再消费。');
+  }
+  
+  // 2. 结余为负警告
+  const balance = monthData.income - monthData.expense;
+  if (balance < 0) {
+    suggestions.push('💸 本月已超支 ¥' + Math.abs(balance) + '，建议回顾消费记录，找出可削减的开支。');
+  }
+  
+  // 3. 餐饮支出占比过高
+  const foodExpense = catTotals.food || 0;
+  if (monthData.expense > 0 && foodExpense / monthData.expense > 0.4) {
+    suggestions.push('🍜 餐饮支出占比较高（超过40%），可以尝试自己做饭或选择更实惠的就餐方式。');
+  }
+  
+  // 4. 娱乐支出占比过高
+  const entertainmentExpense = catTotals.entertainment || 0;
+  if (monthData.expense > 0 && entertainmentExpense / monthData.expense > 0.3) {
+    suggestions.push('🎮 娱乐支出占比较高，建议合理安排娱乐时间，尝试一些低成本的娱乐方式。');
+  }
+  
+  // 5. 最大支出类别提醒
+  if (catSorted.length > 0) {
+    const topCat = catSorted[0][0];
+    const topAmount = catSorted[0][1];
+    const info = CAT[topCat] || { icon: '📦', label: '其他' };
+    if (monthData.expense > 0 && topAmount / monthData.expense > 0.3) {
+      suggestions.push(`🔝 ${info.icon} ${info.label}是本月最大支出（¥${topAmount}），可以关注是否有节省空间。`);
+    }
+  }
+  
+  // 6. 储蓄建议
+  if (monthData.income > 0) {
+    const saveRate = monthData.income > 0 ? (balance / monthData.income * 100) : 0;
+    if (saveRate < 10 && balance > 0) {
+      suggestions.push('💰 本月储蓄率不足10%，建议设定每月储蓄目标，尝试"先存后花"原则。');
+    } else if (saveRate >= 20) {
+      suggestions.push('🎉 储蓄率超过20%，非常棒！继续保持这个好习惯！');
+    }
+  }
+  
+  // 7. 记录数量提醒
+  if (Object.keys(catTotals).length === 0) {
+    return '';
+  }
+  
+  // 8. 建议设置存钱目标
+  if (state.goals.length === 0) {
+    suggestions.push('🎯 还没有存钱目标？设定一个目标可以更好地激励自己储蓄哦！');
+  }
+  
+  return suggestions.join('<br><br>');
 }
 
 // ============ QUIZ ============
@@ -1522,15 +2280,17 @@ function answerQ(idx){
   if(state.quizAnswered) return;
   state.quizAnswered=true;
   const q=QUESTIONS[state.quizIndex];
-  const opts=document.querySelectorAll('.quiz-opt');
-  opts.forEach(o=>o.disabled=true);
   const correct=idx===q.ans;
-  opts[idx].classList.add(correct?'correct':'wrong');
-  if(!correct) opts[q.ans].classList.add('correct');
+  const opts=document.querySelectorAll('.quiz-opt');
+  opts.forEach((opt,i)=>{
+    opt.disabled=true;
+    if(i===q.ans) opt.classList.add('correct');
+    else if(i===idx&&!correct) opt.classList.add('wrong');
+  });
   if(correct) state.quizScore+=10;
   const fb=document.getElementById('quiz-feedback');
   fb.className=`quiz-feedback show ${correct?'correct':'wrong'}`;
-  fb.innerHTML=`${correct?'✅ 答对了！':'❌ 答错了，'} ${q.explain}`;
+  fb.textContent=correct?'🎉 回答正确！'+q.explain:'❌ 回答错误！'+q.explain;
   document.querySelector('.quiz-score').textContent=`🏆 ${state.quizScore}分`;
   document.getElementById('quiz-next-btn').className='quiz-next show';
 }
@@ -1538,36 +2298,23 @@ function answerQ(idx){
 function nextQ(){
   state.quizIndex++;
   if(state.quizIndex>=QUESTIONS.length){
-    showQuizScore();
+    const total=QUESTIONS.length;
+    const correct=state.quizScore/10;
+    let emoji='💪',title='继续加油！';
+    if(state.quizScore>=90){emoji='🏆';title='理财达人！'}
+    else if(state.quizScore>=70){emoji='🌟';title='理财能手！'}
+    else if(state.quizScore>=50){emoji='📈';title='理财学徒'}
+    const area=document.getElementById('chat-area');
+    const wrap=document.createElement('div');
+    wrap.className='msg-wrap bot';
+    wrap.innerHTML=`<div class="msg-avatar">${emoji}</div><div class="msg-bubble"><div class="msg-content">测验结束！${title}你答对了${correct}/${total}题，共获得${state.quizScore}分！</div></div>`;
+    area.appendChild(wrap);
+    scrollBottom();
+    state.quizPending=false;
   } else {
-    state.quizAnswered=false;
     showQuiz();
   }
 }
-
-function showQuizScore(){
-  const correct=state.quizScore/10;
-  const total=QUESTIONS.length;
-  let emoji='😊',title='继续加油！';
-  if(state.quizScore>=90){emoji='🏆';title='理财达人！'}
-  else if(state.quizScore>=70){emoji='🌟';title='理财能手！'}
-  else if(state.quizScore>=50){emoji='📈';title='理财学徒'}
-  const cardHTML=`<div style="text-align:center;padding:12px 0">
-    <div style="font-size:48px;margin-bottom:8px">${emoji}</div>
-    <div style="font-size:18px;font-weight:700;margin-bottom:4px">${title}</div>
-    <div style="color:var(--muted);font-size:13px;margin-bottom:12px">答对 ${correct}/${total} 题</div>
-    <div style="font-size:36px;font-weight:700;color:var(--primary);margin-bottom:16px">${state.quizScore}分</div>
-    <button class="action-btn" onclick="suggest('再来一次测验')" style="margin:0 auto">🔄 再来一次</button>
-  </div>`;
-  const area=document.getElementById('chat-area');
-  const wrap=document.createElement('div');
-  wrap.className='msg-wrap bot';
-  wrap.innerHTML=`<div class="msg-avatar">🎉</div><div class="msg-bubble"><div class="msg-content"><div class="card">${cardHTML}</div></div></div>`;
-  area.appendChild(wrap);
-  scrollBottom();
-}
-
-// ============ TIPS ============
 function showTips(){
   addBot('💡 这里有一些实用理财小技巧：',[
     {type:'card',html:`<div class="card">
@@ -1626,6 +2373,11 @@ window.customDepositPrompt = function(){
   if(pct>=100){addBot(`🎉🎉 恭喜！目标"${g.name}"达成！`);}
   else{addBot(`💰 已向「${g.name}」存入 **¥${amt}**，进度 ${pct}%`,[{type:'suggestions',buttons:[{text:'继续存',label:'💰 再存点'},{text:'本月花了多少',label:'📊 看月报'}]}]);}
 };
+
+function toggleHeader() {
+  const dropdown = document.getElementById('dropdown-menu');
+  dropdown.classList.toggle('show');
+}
 </script>
 </body>
 </html>
